@@ -1,0 +1,61 @@
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets/
+*service-account*.json
+cliq_token.json
+
+# Dependencies and build output
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+dist/
+.next/
+.next-dev/
+*.tsbuildinfo
+.remotion/
+.pytest_cache/
+test-results/
+.coverage
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+.DS_Store
+*.log
+
+# Local runtime data, tokens and generated artifacts
+/data/
+/backend/data/
+output/
+Sense_Communication/
+debff5d2-8aaa-4ee5-8522-7112774c3c48/
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+backups/
+*.dump
+*.sql.gz
+render/remotion/out/
+
+# Editor state; project rules are shared
+.cursor/
+.vscode/
+.idea/
+
+
+# Reference media and voice recordings stay local
+/*.mp4
+*.m4a
+
+# Database dumps (make backup-db)
+/backups/
+
+# Names and colours the company-names test refuses: private to whoever runs it (backend/tests/test_no_company_names.py)
+backend/tests/local/forbidden.json

@@ -1,0 +1,161 @@
+{
+  "feature": "Report Schedule",
+  "module": "Reports",
+  "title": "Report Schedule",
+  "dek": "Report Schedule lets you set a report up in advance and send it on its own at a chosen date and time. Recipients you add before then are kept, and delivery starts at the send time. It lives in the report builder, in the Delivery card.",
+  "sections": [
+    {
+      "heading": "📌 Navigation",
+      "items": [
+        {
+          "text": "Open Reports, then Create Report, or Edit from the menu on an existing report card. Send time is on the Delivery step, in the Delivery card below Time zone and Recipients."
+        }
+      ]
+    },
+    {
+      "heading": "📌 Send time",
+      "items": [
+        {
+          "lead": "Send now",
+          "text": "The default. The report is sent as soon as it is saved, as it is today."
+        },
+        {
+          "lead": "Schedule for later",
+          "text": "Pick a date and time. The picker starts at tomorrow 09:00 and does not accept a time in the past."
+        },
+        {
+          "lead": "Time zone",
+          "text": "The time is read in the report's time zone, not your browser's. 09:00 on a New York report means 09:00 New York time, even when it is set from London."
+        },
+        {
+          "lead": "Queued recipients",
+          "text": "Recipients added while the report is scheduled are kept. They stay in the recipient list, but nothing is sent until the send time."
+        },
+        {
+          "lead": "Note",
+          "text": "Duplicating a report does not copy its schedule. The copy starts as Send now.",
+          "note": true
+        }
+      ],
+      "screenshot": {
+        "id": "schedule-for-later",
+        "caption": "Send time set to Schedule for later. The time is read in the report's time zone."
+      }
+    },
+    {
+      "heading": "📌 Quiet hours",
+      "items": [
+        {
+          "lead": "Send time inside quiet hours",
+          "text": "The report is still prepared at the send time, but delivery waits for the end of the workspace's quiet hours. An amber note says so under the picker; once the report is saved it names the exact delivery time."
+        },
+        {
+          "lead": "Data window",
+          "text": "A scheduled report covers the period up to its send time, not up to when it was set up. A Monday send of a weekly report covers the whole previous week."
+        }
+      ],
+      "screenshot": {
+        "id": "quiet-hours",
+        "caption": "A send time inside quiet hours. The note names when the report is delivered."
+      }
+    },
+    {
+      "heading": "📌 Sending",
+      "items": [
+        {
+          "lead": "Timing",
+          "text": "The report moves from Scheduled to Sent within a minute of the send time. Recipients added after that get the next run, as today."
+        },
+        {
+          "lead": "Large reports",
+          "text": "A report too large for email is sent as a link to download it, valid for seven days."
+        },
+        {
+          "lead": "Report card",
+          "text": "Until it is sent, the card on Reports shows a purple Scheduled status and Sends with the date and time, in place of the Last sent date."
+        }
+      ],
+      "screenshot": {
+        "id": "scheduled-card",
+        "caption": "A scheduled report on Reports: Scheduled status and its send time instead of the Last sent date."
+      },
+      "figure": {
+        "kind": "flow",
+        "heading": "From Schedule for later to delivery",
+        "caption": "Conceptual workflow: recipients are kept while Scheduled, the report is prepared within a minute of the send time, and delivery waits for the end of quiet hours.",
+        "items": [
+          {
+            "lead": "Scheduled",
+            "text": "Recipients are added and kept"
+          },
+          {
+            "lead": "Send time",
+            "text": "Prepared within a minute"
+          },
+          {
+            "lead": "Delivery",
+            "text": "At the send time or after quiet hours"
+          },
+          {
+            "lead": "Data window",
+            "text": "Up to the send time"
+          }
+        ]
+      }
+    },
+    {
+      "heading": "📌 Changing the schedule",
+      "items": [
+        {
+          "lead": "Before sending",
+          "text": "You can move the send time, or switch to Send now, which sends the report within a minute. Recipients follow the new time; nothing needs to be added again."
+        },
+        {
+          "lead": "Past send time",
+          "text": "Saving a send time that has already passed is rejected. Pick a future time, or Send now."
+        },
+        {
+          "lead": "After sending",
+          "text": "Send time is locked and shows Report has been sent. The rest of the report can still be edited."
+        }
+      ],
+      "screenshot": {
+        "id": "sent-locked",
+        "caption": "After sending, Send time is locked."
+      }
+    },
+    {
+      "heading": "📌 Pause and Resume",
+      "items": [
+        {
+          "lead": "Pause before sending",
+          "text": "Pause Report from the card menu stops the send. The report moves to Paused and keeps its send time."
+        },
+        {
+          "lead": "Resume",
+          "text": "The report goes back to Scheduled. If the send time passed while it was paused, it is sent within a minute of resuming. Resuming means send it now; editing a past time is still rejected."
+        },
+        {
+          "lead": "Dashboard",
+          "text": "The Pause / Resume button on the Dashboard is hidden for a scheduled report. Change the send time from the report builder instead."
+        }
+      ],
+      "figure": {
+        "kind": "comparison",
+        "heading": "A send time that has already passed",
+        "caption": "Conceptual comparison: editing a report to a past send time is rejected; resuming a paused report whose send time passed sends it.",
+        "items": [
+          {
+            "lead": "Editing",
+            "text": "Rejected. Pick a future time or Send now"
+          },
+          {
+            "lead": "Resuming",
+            "text": "Sent within a minute"
+          }
+        ]
+      }
+    }
+  ],
+  "cta": "This feature is an effort towards letting teams prepare reports ahead of time and send them on schedule, without someone having to be online at the send time. For any issue related to the feature, raise it to support@example.com."
+}

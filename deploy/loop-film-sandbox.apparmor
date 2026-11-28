@@ -1,0 +1,27 @@
+# AppArmor profile for the api container (docker-compose.yml: apparmor=${FILM_SANDBOX_APPARMOR:-loop-film-sandbox}).
+# The launch-film agent runs its commands in bubblewrap, and Claude's apply-seccomp makes a nested user namespace inside
+# it (services/brag_runner.py, docs/runbook.md section 13). Docker's docker-default profile refuses every mount, and on
+# Ubuntu 23.10+ (kernel.apparmor_restrict_unprivileged_userns=1) the host's own bwrap profile attaches to /usr/bin/bwrap
+# in the container and drops every capability in nested namespaces (unpriv_bwrap). This profile allows namespaces and
+# mounts, and executes everything in itself (ix), so no host profile takes over inside the container.
+# Install on the host: sudo cp deploy/loop-film-sandbox.apparmor /etc/apparmor.d/loop-film-sandbox
+#                      sudo apparmor_parser -r -W /etc/apparmor.d/loop-film-sandbox
+abi <abi/4.0>,
+include <tunables/global>
+
+profile loop-film-sandbox flags=(attach_disconnected,mediate_deleted) {
+  allow capability,
+  allow network,
+  allow unix,
+  allow ptrace,
+  allow signal,
+  allow mqueue,
+  allow io_uring,
+  allow userns,
+  allow mount,
+  allow umount,
+  allow pivot_root,
+  allow dbus,
+  allow file rwlkm /{**,},
+  allow file ix /{**,},
+}

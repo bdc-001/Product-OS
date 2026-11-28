@@ -1,0 +1,554 @@
+{
+ "version": 1,
+ "tracks": [
+  {
+   "id": "mixkit-close-up",
+   "title": "Close Up",
+   "genre": "rhythmic underscore",
+   "moods": [
+    "positive",
+    "futuristic"
+   ],
+   "energy": "medium",
+   "instruments": [
+    "bass",
+    "drums"
+   ],
+   "description": "Close Up by Michael Ramir C.: rhythmic underscore, positive and futuristic; bass and drums; Mixkit tags: technology, industry. 105 bpm, 95 s.",
+   "file": "tracks/mixkit-close-up.mp3",
+   "seconds": 95.11,
+   "bpm": 105,
+   "downbeat": 0.07,
+   "sections": [
+    {
+     "start": 0.07,
+     "end": 80.07,
+     "level_db": -18.5,
+     "name": "Intro"
+    },
+    {
+     "start": 80.07,
+     "end": 93.78,
+     "level_db": -20.8,
+     "name": "Outro"
+    }
+   ],
+   "source": "Mixkit (mixkit.co)",
+   "license": "Mixkit Stock Music Free License: commercial use in videos, no attribution. Check the licence covers your use before publishing films.",
+   "artist": "Michael Ramir C.",
+   "tags": [
+    "technology",
+    "industry"
+   ],
+   "mixkit_id": 1167,
+   "source_url": "https://assets.mixkit.co/music/1167/1167.mp3",
+   "tags_source": {
+    "page": "https://mixkit.co/free-stock-music/corporate-music/",
+    "retrieved": "2026-11-20",
+    "how": "genre, moods, instruments and tags as listed on the track's card on Mixkit (matched by asset id; the file is byte-identical to the asset URL); genre from the track's card; energy derived from the moods (driving, propulsive, restless = high; relaxed, calm, meditative, atmospheric = low; else medium)"
+   }
+  },
+  {
+   "id": "mixkit-minimal-techno-01",
+   "title": "Minimal Techno 01",
+   "genre": "tech house",
+   "moods": [
+    "propulsive",
+    "restless"
+   ],
+   "energy": "high",
+   "instruments": [
+    "bass",
+    "drums"
+   ],
+   "description": "Minimal Techno 01 by Alejandro Magaña (A. M.): tech house, propulsive and restless; bass and drums; Mixkit tags: nightlife, industry. 128 bpm, 124 s.",
+   "file": "tracks/mixkit-minimal-techno-01.mp3",
+   "seconds": 123.69,
+   "bpm": 128,
+   "downbeat": 0.03,
+   "sections": [
+    {
+     "start": 0.03,
+     "end": 41.28,
+     "level_db": -7.5,
+     "name": "Intro"
+    },
+    {
+     "start": 41.28,
+     "end": 48.78,
+     "level_db": -9.1,
+     "name": "Main"
+    },
+    {
+     "start": 48.78,
+     "end": 116.28,
+     "level_db": -7.5,
+     "name": "Main"
+    },
+    {
+     "start": 116.28,
+     "end": 121.91,
+     "level_db": -16.5,
+     "name": "Outro"
+    }
+   ],
+   "source": "Mixkit (mixkit.co)",
+   "license": "Mixkit Stock Music Free License: commercial use in videos, no attribution. Check the licence covers your use before publishing films.",
+   "artist": "Alejandro Magaña (A. M.)",
+   "tags": [
+    "nightlife",
+    "industry"
+   ],
+   "mixkit_id": 162,
+   "source_url": "https://assets.mixkit.co/music/162/162.mp3",
+   "tags_source": {
+    "page": "https://mixkit.co/free-stock-music/techno/",
+    "retrieved": "2026-11-20",
+    "how": "genre, moods, instruments and tags as listed on the track's card on Mixkit (matched by asset id; the file is byte-identical to the asset URL); genre from the track's card; energy derived from the moods (driving, propulsive, restless = high; relaxed, calm, meditative, atmospheric = low; else medium)"
+   }
+  },
+  {
+   "id": "mixkit-better-times-are-coming",
+   "title": "Better Times are Coming",
+   "genre": "synthwave",
+   "moods": [
+    "confident",
+    "positive"
+   ],
+   "energy": "medium",
+   "instruments": [
+    "bass",
+    "drums"
+   ],
+   "description": "Better Times are Coming by Alejandro Magaña (A. M.): synthwave, confident and positive; bass and drums; Mixkit tags: motivational, technology. 120 bpm, 100 s.",
+   "file": "tracks/mixkit-better-times-are-coming.mp3",
+   "seconds": 100.08,
+   "bpm": 120,
+   "downbeat": 0.116,
+   "sections": [
+    {
+     "start": 0.12,
+     "end": 26.12,
+     "level_db": -14.3,
+     "name": "Intro"
+    },
+    {
+     "start": 26.12,
+     "end": 38.12,
+     "level_db": -18.5,
+     "name": "Build"
+    },
+    {
+     "start": 38.12,
+     "end": 98.12,
+     "level_db": -14.7,
+     "name": "Outro"
+    }
+   ],
+   "source": "Mixkit (mixkit.co)",
+   "license": "Mixkit Stock Music Free License: commercial use in videos, no attribution. Check the licence covers your use before publishing films.",
+   "artist": "Alejandro Magaña (A. M.)",
+   "tags": [
+    "motivational",
+    "technology"
+   ],
+   "mixkit_id": 173,
+   "source_url": "https://assets.mixkit.co/music/173/173.mp3",
+   "tags_source": {
+    "page": "https://mixkit.co/free-stock-music/synthpop/",
+    "retrieved": "2026-11-20",
+    "how": "genre, moods, instruments and tags as listed on the track's card on Mixkit (matched by asset id; the file is byte-identical to the asset URL); genre from the track's card; energy derived from the moods (driving, propulsive, restless = high; relaxed, calm, meditative, atmospheric = low; else medium)"
+   }
+  },
+  {
+   "id": "mixkit-opalescent",
+   "title": "Opalescent",
+   "genre": "electronica",
+   "moods": [
+    "atmospheric",
+    "meditative"
+   ],
+   "energy": "low",
+   "instruments": [
+    "bass",
+    "drums"
+   ],
+   "description": "Opalescent by Eugenio Mininni: electronica, atmospheric and meditative; bass and drums; Mixkit tags: melodic, relaxation. 140 bpm, 284 s.",
+   "file": "tracks/mixkit-opalescent.mp3",
+   "seconds": 284.08,
+   "bpm": 140,
+   "downbeat": 0.418,
+   "sections": [
+    {
+     "start": 0.42,
+     "end": 19.28,
+     "level_db": -30.7,
+     "name": "Intro"
+    },
+    {
+     "start": 19.28,
+     "end": 36.42,
+     "level_db": -29.5,
+     "name": "Breakdown"
+    },
+    {
+     "start": 36.42,
+     "end": 55.28,
+     "level_db": -25.2,
+     "name": "Breakdown"
+    },
+    {
+     "start": 55.28,
+     "end": 62.13,
+     "level_db": -20.6,
+     "name": "Breakdown"
+    },
+    {
+     "start": 62.13,
+     "end": 123.85,
+     "level_db": -13.3,
+     "name": "Main"
+    },
+    {
+     "start": 123.85,
+     "end": 130.7,
+     "level_db": -25.8,
+     "name": "Breakdown"
+    },
+    {
+     "start": 130.7,
+     "end": 200.99,
+     "level_db": -24.1,
+     "name": "Breakdown"
+    },
+    {
+     "start": 200.99,
+     "end": 207.85,
+     "level_db": -16.7,
+     "name": "Build"
+    },
+    {
+     "start": 207.85,
+     "end": 283.28,
+     "level_db": -23.9,
+     "name": "Outro"
+    }
+   ],
+   "source": "Mixkit (mixkit.co)",
+   "license": "Mixkit Stock Music Free License: commercial use in videos, no attribution. Check the licence covers your use before publishing films.",
+   "artist": "Eugenio Mininni",
+   "tags": [
+    "melodic",
+    "relaxation"
+   ],
+   "mixkit_id": 593,
+   "source_url": "https://assets.mixkit.co/music/593/593.mp3",
+   "tags_source": {
+    "page": "https://mixkit.co/free-stock-music/ambient/",
+    "retrieved": "2026-11-20",
+    "how": "genre, moods, instruments and tags as listed on the track's card on Mixkit (matched by asset id; the file is byte-identical to the asset URL); genre from the track's card; energy derived from the moods (driving, propulsive, restless = high; relaxed, calm, meditative, atmospheric = low; else medium)"
+   }
+  },
+  {
+   "id": "mixkit-uplifting-bass",
+   "title": "Uplifting Bass",
+   "genre": "ambient",
+   "moods": [
+    "atmospheric",
+    "positive"
+   ],
+   "energy": "low",
+   "instruments": [
+    "bass",
+    "drums"
+   ],
+   "description": "Uplifting Bass by Lily J: ambient, atmospheric and positive; bass and drums; Mixkit tags: melodic, technology. 134 bpm, 96 s.",
+   "file": "tracks/mixkit-uplifting-bass.mp3",
+   "seconds": 96.0,
+   "bpm": 134,
+   "downbeat": 0.04,
+   "sections": [
+    {
+     "start": 0.04,
+     "end": 14.37,
+     "level_db": -21.1,
+     "name": "Intro"
+    },
+    {
+     "start": 14.37,
+     "end": 94.97,
+     "level_db": -20.5,
+     "name": "Outro"
+    }
+   ],
+   "source": "Mixkit (mixkit.co)",
+   "license": "Mixkit Stock Music Free License: commercial use in videos, no attribution. Check the licence covers your use before publishing films.",
+   "artist": "Lily J",
+   "tags": [
+    "melodic",
+    "technology"
+   ],
+   "mixkit_id": 726,
+   "source_url": "https://assets.mixkit.co/music/726/726.mp3",
+   "tags_source": {
+    "page": "https://mixkit.co/free-stock-music/electronic/",
+    "retrieved": "2026-11-20",
+    "how": "genre, moods, instruments and tags as listed on the track's card on Mixkit (matched by asset id; the file is byte-identical to the asset URL); genre from the track's card; energy derived from the moods (driving, propulsive, restless = high; relaxed, calm, meditative, atmospheric = low; else medium)"
+   }
+  },
+  {
+   "id": "mixkit-pop-track-03",
+   "title": "Pop Track 03",
+   "genre": "corporate music",
+   "moods": [
+    "playful",
+    "positive"
+   ],
+   "energy": "medium",
+   "instruments": [
+    "bass",
+    "drums"
+   ],
+   "description": "Pop Track 03 by Lily J: corporate music, playful and positive; bass and drums; Mixkit tags: melodic, technology. 109 bpm, 97 s.",
+   "file": "tracks/mixkit-pop-track-03.mp3",
+   "seconds": 96.89,
+   "bpm": 109,
+   "downbeat": 0.042,
+   "sections": [
+    {
+     "start": 0.04,
+     "end": 8.85,
+     "level_db": -15.1,
+     "name": "Intro"
+    },
+    {
+     "start": 8.85,
+     "end": 94.72,
+     "level_db": -11.6,
+     "name": "Outro"
+    }
+   ],
+   "source": "Mixkit (mixkit.co)",
+   "license": "Mixkit Stock Music Free License: commercial use in videos, no attribution. Check the licence covers your use before publishing films.",
+   "artist": "Lily J",
+   "tags": [
+    "melodic",
+    "technology"
+   ],
+   "mixkit_id": 729,
+   "source_url": "https://assets.mixkit.co/music/729/729.mp3",
+   "tags_source": {
+    "page": "https://mixkit.co/free-stock-music/electronic/",
+    "retrieved": "2026-11-20",
+    "how": "genre, moods, instruments and tags as listed on the track's card on Mixkit (matched by asset id; the file is byte-identical to the asset URL); genre from the track's card; energy derived from the moods (driving, propulsive, restless = high; relaxed, calm, meditative, atmospheric = low; else medium)"
+   }
+  },
+  {
+   "id": "mixkit-house-02",
+   "title": "House 02",
+   "genre": "deep house",
+   "moods": [
+    "hypnotic",
+    "driving"
+   ],
+   "energy": "high",
+   "instruments": [
+    "bass",
+    "drums"
+   ],
+   "description": "House 02 by Lily J: deep house, hypnotic and driving; bass and drums; Mixkit tags: melodic, fashion. 123 bpm, 113 s.",
+   "file": "tracks/mixkit-house-02.mp3",
+   "seconds": 113.19,
+   "bpm": 123,
+   "downbeat": 0.035,
+   "sections": [
+    {
+     "start": 0.03,
+     "end": 105.4,
+     "level_db": -12.1,
+     "name": "Intro"
+    },
+    {
+     "start": 105.4,
+     "end": 111.25,
+     "level_db": -20.8,
+     "name": "Outro"
+    }
+   ],
+   "source": "Mixkit (mixkit.co)",
+   "license": "Mixkit Stock Music Free License: commercial use in videos, no attribution. Check the licence covers your use before publishing films.",
+   "artist": "Lily J",
+   "tags": [
+    "melodic",
+    "fashion"
+   ],
+   "mixkit_id": 744,
+   "source_url": "https://assets.mixkit.co/music/744/744.mp3",
+   "tags_source": {
+    "page": "https://mixkit.co/free-stock-music/house/",
+    "retrieved": "2026-11-20",
+    "how": "genre, moods, instruments and tags as listed on the track's card on Mixkit (matched by asset id; the file is byte-identical to the asset URL); genre from the track's card; energy derived from the moods (driving, propulsive, restless = high; relaxed, calm, meditative, atmospheric = low; else medium)"
+   }
+  },
+  {
+   "id": "mixkit-romantic-05",
+   "title": "Romantic 05",
+   "genre": "underscore / corporate music",
+   "moods": [
+    "relaxed",
+    "calm"
+   ],
+   "energy": "low",
+   "instruments": [
+    "bass",
+    "drums"
+   ],
+   "description": "Romantic 05 by Lily J: underscore / corporate music, relaxed and calm; bass and drums; Mixkit tags: cinematic, relaxation. 90 bpm, 112 s.",
+   "file": "tracks/mixkit-romantic-05.mp3",
+   "seconds": 112.01,
+   "bpm": 90,
+   "downbeat": 0.053,
+   "sections": [
+    {
+     "start": 0.05,
+     "end": 10.72,
+     "level_db": -21.6,
+     "name": "Intro"
+    },
+    {
+     "start": 10.72,
+     "end": 109.39,
+     "level_db": -18.9,
+     "name": "Outro"
+    }
+   ],
+   "source": "Mixkit (mixkit.co)",
+   "license": "Mixkit Stock Music Free License: commercial use in videos, no attribution. Check the licence covers your use before publishing films.",
+   "artist": "Lily J",
+   "tags": [
+    "cinematic",
+    "relaxation"
+   ],
+   "mixkit_id": 759,
+   "source_url": "https://assets.mixkit.co/music/759/759.mp3",
+   "tags_source": {
+    "page": "https://mixkit.co/free-stock-music/",
+    "retrieved": "2026-11-20",
+    "how": "genre, moods, instruments and tags as listed on the track's card on Mixkit (matched by asset id; the file is byte-identical to the asset URL); genre from the track's card; energy derived from the moods (driving, propulsive, restless = high; relaxed, calm, meditative, atmospheric = low; else medium)"
+   }
+  },
+  {
+   "id": "mixkit-lo-fi-04",
+   "title": "Lo-Fi 04",
+   "genre": "chillout",
+   "moods": [
+    "relaxed",
+    "futuristic"
+   ],
+   "energy": "low",
+   "instruments": [
+    "bass",
+    "drums"
+   ],
+   "description": "Lo-Fi 04 by Lily J: chillout, relaxed and futuristic; bass and drums; Mixkit tags: corporate, technology. 107 bpm, 164 s.",
+   "file": "tracks/mixkit-lo-fi-04.mp3",
+   "seconds": 164.36,
+   "bpm": 107,
+   "downbeat": 0.043,
+   "sections": [
+    {
+     "start": 0.04,
+     "end": 11.26,
+     "level_db": -38.1,
+     "name": "Intro"
+    },
+    {
+     "start": 11.26,
+     "end": 163.78,
+     "level_db": -11.6,
+     "name": "Outro"
+    }
+   ],
+   "source": "Mixkit (mixkit.co)",
+   "license": "Mixkit Stock Music Free License: commercial use in videos, no attribution. Check the licence covers your use before publishing films.",
+   "artist": "Lily J",
+   "tags": [
+    "corporate",
+    "technology"
+   ],
+   "mixkit_id": 766,
+   "source_url": "https://assets.mixkit.co/music/766/766.mp3",
+   "tags_source": {
+    "page": "https://mixkit.co/free-stock-music/corporate-music/",
+    "retrieved": "2026-11-20",
+    "how": "genre, moods, instruments and tags as listed on the track's card on Mixkit (matched by asset id; the file is byte-identical to the asset URL); genre from the track's card; energy derived from the moods (driving, propulsive, restless = high; relaxed, calm, meditative, atmospheric = low; else medium)"
+   }
+  },
+  {
+   "id": "mixkit-autofahren",
+   "title": "Autofahren",
+   "genre": "deep house",
+   "moods": [
+    "hypnotic",
+    "futuristic"
+   ],
+   "energy": "medium",
+   "instruments": [
+    "bass",
+    "drums"
+   ],
+   "description": "Autofahren by Mauro Urbina: deep house, hypnotic and futuristic; bass and drums; Mixkit tags: cinematic, technology. 117 bpm, 284 s.",
+   "file": "tracks/mixkit-autofahren.mp3",
+   "seconds": 284.06,
+   "bpm": 117,
+   "downbeat": 0.07,
+   "sections": [
+    {
+     "start": 0.07,
+     "end": 28.79,
+     "level_db": -23.9,
+     "name": "Intro"
+    },
+    {
+     "start": 28.79,
+     "end": 36.99,
+     "level_db": -19.2,
+     "name": "Build"
+    },
+    {
+     "start": 36.99,
+     "end": 217.51,
+     "level_db": -14.4,
+     "name": "Main"
+    },
+    {
+     "start": 217.51,
+     "end": 279.04,
+     "level_db": -13.6,
+     "name": "Main"
+    },
+    {
+     "start": 279.04,
+     "end": 283.15,
+     "level_db": -19.8,
+     "name": "Outro"
+    }
+   ],
+   "source": "Mixkit (mixkit.co)",
+   "license": "Mixkit Stock Music Free License: commercial use in videos, no attribution. Check the licence covers your use before publishing films.",
+   "artist": "Mauro Urbina",
+   "tags": [
+    "cinematic",
+    "technology"
+   ],
+   "mixkit_id": 770,
+   "source_url": "https://assets.mixkit.co/music/770/770.mp3",
+   "tags_source": {
+    "page": "https://mixkit.co/free-stock-music/deep-house/",
+    "retrieved": "2026-11-20",
+    "how": "genre, moods, instruments and tags as listed on the track's card on Mixkit (matched by asset id; the file is byte-identical to the asset URL); the card lists no genre; genre from the Mixkit genre page that lists it (https://mixkit.co/free-stock-music/deep-house/); energy derived from the moods (driving, propulsive, restless = high; relaxed, calm, meditative, atmospheric = low; else medium)"
+   }
+  }
+ ],
+ "tags_note": "Titles and tags were corrected on 2026-11-20 from Mixkit's own track cards; the ids are kept from the first import (they were named after the wrong titles) so earlier films still find their track."
+}

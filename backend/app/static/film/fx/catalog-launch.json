@@ -1,0 +1,679 @@
+{
+ "about": "The feature-launch subset of the motion library (launch.json).",
+ "grammar": {
+  "about": "The feature-launch motion grammar for /brag films (Apple and Google product-film style). The only source of truth: build_fx.mjs builds the launch bundle (fx-launch.js) and its catalogue from `effects`; backend/scripts/brag_grammar.py checks a run's hand-overs against `relations` and `limits`. Effects not listed here never reach a launch pack. A relation's `duration` names its token range: a hand-over lasts at least the first token x the lowest film stretch and at most the second x the highest. `durations_ms` and `film_stretch_range` mirror fx/tokens.ts (a test keeps them equal).",
+  "effects": [
+   "cut-on-beat",
+   "match-cut",
+   "ui-to-frame",
+   "continuous-camera",
+   "macro-zoom",
+   "zoom-pull-back",
+   "push-slide",
+   "shared-axis-z",
+   "fade-through",
+   "iris",
+   "shape-reveal",
+   "curve-sweep",
+   "color-bloom",
+   "line-reveal",
+   "accent-word",
+   "highlight-band",
+   "type-caret",
+   "chat-stream",
+   "thinking-steps",
+   "type-to-ui",
+   "cards-build",
+   "button-press",
+   "gauge-count",
+   "chart-draw",
+   "camera-follow",
+   "chapter",
+   "line-icon-morph",
+   "logo-from-dot",
+   "device-frame"
+  ],
+  "relations": {
+   "next-point": {
+    "when": "The next point within an act",
+    "transitions": [
+     "cut-on-beat"
+    ],
+    "kind": "default",
+    "note": "A hard cut on the beat, no punch-in."
+   },
+   "container": {
+    "when": "A card, field or row becomes the next screen",
+    "transitions": [
+     "match-cut",
+     "ui-to-frame"
+    ],
+    "kind": "decorative",
+    "note": "Container transform: the shared element carries across the cut while its contents swap. The signature move.",
+    "duration": [
+     "long2",
+     "extraLong1"
+    ]
+   },
+   "same-screen": {
+    "when": "Staying on the same screen",
+    "transitions": [
+     "continuous-camera",
+     "macro-zoom",
+     "zoom-pull-back"
+    ],
+    "kind": "decorative",
+    "note": "Camera continuity: no cut, the camera moves on the one screen.",
+    "duration": [
+     "long2",
+     "extraLong4"
+    ]
+   },
+   "sequence": {
+    "when": "Moving through a sequence: steps, a list of proof points",
+    "transitions": [
+     "push-slide"
+    ],
+    "kind": "decorative",
+    "note": "Shared axis X/Y, without blur.",
+    "duration": [
+     "medium2",
+     "long2"
+    ]
+   },
+   "depth": {
+    "when": "Going deeper into something or coming back out",
+    "transitions": [
+     "shared-axis-z"
+    ],
+    "kind": "decorative",
+    "note": "Shared axis Z: scale and fade together.",
+    "duration": [
+     "medium2",
+     "long2"
+    ]
+   },
+   "topic": {
+    "when": "Changing topic with no shared element",
+    "transitions": [
+     "fade-through"
+    ],
+    "kind": "decorative",
+    "note": "Fade through: the old scene fades out fully, then the new one fades in; the two never overlap (no ghosting).",
+    "duration": [
+     "medium2",
+     "long2"
+    ]
+   },
+   "reveal": {
+    "when": "The product reveal",
+    "transitions": [
+     "iris",
+     "shape-reveal"
+    ],
+    "kind": "reveal",
+    "note": "Exactly once. shape-reveal only with shape: \"circle\". When the colour moment is the reveal (a colour bloom into the product), write one reveal hand-over with \"colour\": true and a colour-moment transition: it counts as the reveal and the colour moment, and as one designed transition for spacing.",
+    "duration": [
+     "long2",
+     "extraLong2"
+    ]
+   },
+   "colour-moment": {
+    "when": "Problem to solution (optional)",
+    "transitions": [
+     "curve-sweep",
+     "color-bloom"
+    ],
+    "kind": "colour",
+    "note": "At most once in the film: the one brand-colour wash.",
+    "duration": [
+     "long2",
+     "extraLong2"
+    ]
+   }
+  },
+  "limits": {
+   "decorative_types": 3,
+   "reveals": 1,
+   "colour_moments": 1,
+   "snap_seconds": 0.15,
+   "designed_gap_seconds": 4,
+   "hold_after_seconds": 1.5
+  },
+  "animations": [
+   {
+    "use": "Headlines",
+    "pieces": [
+     "line-reveal"
+    ],
+    "note": "The masked line reveal: each line rises from behind a mask, one after another. The main type move."
+   },
+   {
+    "use": "Emphasis",
+    "pieces": [
+     "accent-word",
+     "highlight-band"
+    ],
+    "note": "Accent word in a solid colour; highlight band (the marker style)."
+   },
+   {
+    "use": "AI moments",
+    "pieces": [
+     "type-caret",
+     "chat-stream",
+     "thinking-steps",
+     "type-to-ui"
+    ],
+    "note": ""
+   },
+   {
+    "use": "Product proof",
+    "pieces": [
+     "cards-build",
+     "button-press",
+     "gauge-count",
+     "chart-draw",
+     "camera-follow"
+    ],
+    "note": "Cards with a small stagger and almost no overshoot."
+   },
+   {
+    "use": "Structure",
+    "pieces": [
+     "chapter"
+    ],
+    "note": "Numbered chapters, only for films with 3 or more proof points."
+   },
+   {
+    "use": "Trust",
+    "pieces": [
+     "line-icon-morph"
+    ],
+    "note": "A line icon drawn on, then morphing (a lock)."
+   },
+   {
+    "use": "Logo",
+    "pieces": [
+     "logo-from-dot"
+    ],
+    "note": ""
+   },
+   {
+    "use": "Device",
+    "pieces": [
+     "device-frame"
+    ],
+    "note": "A device whose screen becomes the frame, chosen by the frame's shape: landscape a laptop (its screen 16:10); portrait a phone if the screen is a mobile layout, else a frameless rounded screen card cropped to the part that matters; square the screen card. Never stretch a screen's proportions."
+   }
+  ],
+  "durations_ms": {
+   "short1": 50,
+   "short2": 100,
+   "short3": 150,
+   "short4": 200,
+   "medium1": 250,
+   "medium2": 300,
+   "medium3": 350,
+   "medium4": 400,
+   "long1": 450,
+   "long2": 500,
+   "long3": 550,
+   "long4": 600,
+   "extraLong1": 700,
+   "extraLong2": 800,
+   "extraLong3": 900,
+   "extraLong4": 1000
+  },
+  "film_stretch_range": [
+   1.2,
+   1.5
+  ],
+  "storyboard": {
+   "about": "Storyboard principles every launch film follows (the checker reads `limits`; the README renders `principles`).",
+   "principles": [
+    "One hero per frame, filling 40-60% of it. To show detail, zoom in rather than shrink the UI.",
+    "Every line gets a picture that makes it true. Before any layout, write the visual idea for each line: \"buried\" means things pile on top of the subject; \"waiting\" means time visibly passing. A label is not a picture.",
+    "One spine object travels through the whole film and changes state in every act (for example the buyer's question, a request, a document).",
+    "Shot sizes in sequence: wide to establish (the device), medium for the window, close-up for the detail. Never hold a whole screen while asking the viewer to read one cell.",
+    "Three layers in every frame: a ground, a context layer (UI or scene, may be dimmed) and the focal element.",
+    "A colour script: dark for the problem, light from the reveal onward, with at most one colour moment.",
+    "Real product screens prove claims: the reveal, trust and admin beats show the product's actual screens, not icons.",
+    "Keywords on screen, sentences in captions: on-screen text of 4 words or fewer that never repeats the caption; captions at 40-48 px.",
+    "One main action per shot (typing, building, pressing, counting, or a camera move with a reason), followed by a settle. Aim for no more than 30-35% nearly still frames, counted on content motion: a frame is moving when any element visibly changes (a line typing, a bar filling, a row building). Reach it with the content's own action, never with camera drift."
+   ],
+   "limits": {
+    "hero_share": [
+     0.4,
+     0.6
+    ],
+    "text_px": {
+     "ui": 28,
+     "headline": 96,
+     "caption": [
+      40,
+      48
+     ]
+    },
+    "keyword_words": 4,
+    "end_card_words": 10,
+    "still_share_max": 0.35,
+    "still_share_aim": [
+     0.3,
+     0.35
+    ]
+   },
+   "shot_sizes": [
+    "wide",
+    "medium",
+    "close",
+    "macro"
+   ],
+   "actions": [
+    "typing",
+    "building",
+    "pressing",
+    "counting",
+    "camera",
+    "reveal",
+    "footage"
+   ],
+   "tones": [
+    "dark",
+    "light",
+    "colour"
+   ],
+   "proof_beats": [
+    "reveal",
+    "trust",
+    "admin"
+   ],
+   "acts": [
+    "hook",
+    "stakes",
+    "promise",
+    "proof",
+    "payoff"
+   ],
+   "motion_guidance": {
+    "intro": "Motion that serves the shot. Choose your own moves; the list below names what spoils a film, not what to use.",
+    "do": [
+     "One motion language for the whole film: the motion tokens, the same kind of move for the same purpose, so the film feels made by one hand.",
+     "Every move has a reason: the camera moves to reveal a detail, to follow an action or to connect two things; otherwise it holds. Holds, pushes, pull-backs, tracks, follows and content builds are all yours to choose.",
+     "Let most shots be carried by what happens in them (typing, building, a press, a count, footage), with the camera still or barely moving."
+    ],
+    "avoid": [
+     "The same move on every shot, such as a slow push-in on each screen: it reads as a template and flattens every moment into one.",
+     "Camera drift or zoom added only so a frame is not still. A hold while something is read is right.",
+     "Zooming or moving while the viewer is reading text, and moving in and then out on the same shot.",
+     "Several unrelated moves at once, or random changes of direction; moves that are still drifting when the cut comes (settle first, or hand over through the transition)."
+    ]
+   },
+   "script_guidance": {
+    "intro": "The script sells. It is marketing: the buyer's problem, what it costs them and the outcome they get, never how the feature is configured.",
+    "do": [
+     "Open on the buyer's problem in their own words: a moment they recognise from their working day.",
+     "Make the cost felt: time lost, a decision made late, a customer kept waiting; only what the brief supports.",
+     "Promise the outcome, not the mechanism: what the buyer can now do or know, and how fast.",
+     "Prove it with outcomes the product's screens show; say safety and trust plainly where the brief requires it.",
+     "End on the outcome and one call to action from the brief.",
+     "Plain spoken language: short lines, the buyer's words, technical terms only when the buyer uses them."
+    ],
+    "avoid": [
+     "Configuration and setup: settings paths, menus, connectors, URLs, sign-in steps, permissions to grant, fields to fill.",
+     "Technical internals the buyer does not care about (protocols, servers, APIs), unless the buyer is technical and the brief says so.",
+     "Feature tours, lists of capabilities read out, and filler (seamless, unlock, powerful, effortless).",
+     "Claims, numbers or customers the brief does not support."
+    ]
+   },
+   "sound_guidance": {
+    "intro": "Sound follows picture. Use the studio's sound effects (`sounds.json`) to make the actions felt; choose your own cues.",
+    "do": [
+     "One sound family for the film: the same kind of sound for the same kind of action, so it feels designed.",
+     "Give the main action of each shot its sound where it helps: keys for typing, a click for a press, a soft pop or slide for an element arriving, ticks for a count, a whoosh matched to a transition's direction and length.",
+     "Build to the reveal: a riser into a hit on the music's drop, after a beat of silence.",
+     "Put each cue's peak on its frame (the manifest gives the peak); use another variant when a sound repeats.",
+     "Mix the effects well under the voice (about 18-24 dB below it), a little louder in the gaps; the voice is always clear."
+    ],
+    "avoid": [
+     "A sound on every element or every word: it turns into noise.",
+     "Harsh, loud or cartoon sounds, sudden spikes, and effects that cover a word.",
+     "The same sample repeated identically, and cues that drift off their frame.",
+     "Sound that contradicts the picture (a whoosh with no movement, a click with no press)."
+    ]
+   },
+   "lessons": [
+    "Camera drift or a push-in added to every shot to keep frames moving: it reads as a template. Hold, and let the content act.",
+    "Animated numbers passing through values the screen does not have (a count-up through 28.9% to 31.0%): show the real value, rising or revealed.",
+    "Typing, streaming or a build still running when the cut comes: finish or settle before the cut.",
+    "Text cut by the frame edge, captions over the words of the UI, a badge pushed half out of frame.",
+    "Labels standing in for pictures; slides of centred type on a plain ground; the logo repeated in several scenes.",
+    "Cuts in the middle of a phrase; transitions back to back.",
+    "Blur, glow or a shadow that pops off at the end of a transition on a brand that forbids them.",
+    "Product shots that are mostly empty window or empty ground; a whole screen held while the viewer is asked to read one cell.",
+    "Footage that contradicts the line (daylight for \"late at night\", a visible brand logo on a device).",
+    "Any shape scaled unevenly: a screen, a card or a logo stretched or squashed."
+   ]
+  }
+ },
+ "effects": [
+  {
+   "id": "cut-on-beat",
+   "n": 1,
+   "name": "Hard cut on the beat",
+   "group": "transition",
+   "what": "Plain hard cuts that land on the music's beats, with no punch-in by default (the next point within an act). `shotOnBeat(beats, t)` says which shot shows; `punch` (or `beatPunch(since)`) adds an optional short punch-in.",
+   "call": "cutOnBeat({from, to, p, env, at?: 0.5, punch?: 0, span?: 0.12}); shotOnBeat(beats, t) -> {index, since, beat}; beatPunch(since, amount?: 0.06) -> scale",
+   "flat": "Same (a cut has no style).",
+   "seconds": 1.8,
+   "demo_source": "(t, env) => {\n      const shots = [demoScene(\"s0\", env, \"Before\", \"light\"), footOr(env, 1, demoScene(\"s1\", env, \"Now\", \"dark\")), demoScene(\"s2\", env, \"After\", \"brand\"), footOr(env, 2, demoScene(\"s3\", env, \"Next\", \"dark\"))];\n      const { index } = shotOnBeat([0.4, 0.8, 1.2], t);\n      return layer(\"cutdemo\", [frame(`shot${index}`, shots[index])]);\n    }"
+  },
+  {
+   "id": "shape-reveal",
+   "n": 7,
+   "name": "Shape mask reveal",
+   "group": "transition",
+   "what": "The next shot appears through a growing, turning shape (4-point star by default), a brand-coloured band of the same shape leading its edge; grows on the standard easing. For a launch reveal use `shape: \"circle\"`.",
+   "call": "shapeReveal({from, to, p, env, shape?: \"star4\" | \"star5\" | \"starburst\" | \"circle\" | \"square\" | \"tile\", at?: {x, y}, turn?: 45, color?})",
+   "flat": "Same: hard edges and a solid band.",
+   "seconds": 1.3,
+   "demo_source": "(t, env) => shapeReveal({ ...demoPair(t, env, 1, 0.15), to: footOr(env, 2, demoScene(\"to\", env, \"After\", \"brand\")), env })"
+  },
+  {
+   "id": "iris",
+   "n": 9,
+   "name": "Iris / circle expand",
+   "group": "transition",
+   "what": "A circle grows from a point until it fills the frame and opens the next scene, a brand-coloured ring leading its edge (standard easing: quick open, soft landing at the corners).",
+   "call": "iris({from, to, p, env, at?: {x, y}, ring?: true})",
+   "flat": "Same: a hard-edged circle and a solid ring (no glow).",
+   "seconds": 1.6,
+   "demo_source": "(t, env) => iris({ ...demoPair(t, env), env, at: { x: env.w * 0.5, y: env.h * 0.5 } })"
+  },
+  {
+   "id": "color-bloom",
+   "n": 10,
+   "name": "Colour bloom wipe",
+   "group": "transition",
+   "what": "A blob of brand colour blooms from a point until it fills the frame (standard easing), then the next scene's content rises onto it (emphasized decelerate).",
+   "call": "colorBloom({from, to, p, env, at?: {x, y}, color?, seed?})",
+   "flat": "A hard-edged organic blob in a solid colour (no blur or glowing core).",
+   "seconds": 1.5,
+   "demo_source": "(t, env) => colorBloom({ ...demoPair(t, env, 1.2, 0.15), env })"
+  },
+  {
+   "id": "curve-sweep",
+   "n": 11,
+   "name": "Curved-shape sweep",
+   "group": "transition",
+   "what": "Large curved bands sweep across (a light brand tint, then the primary) on the standard easing, and the last carries the next scene in behind its curved edge.",
+   "call": "curveSweep({from, to, p, env, direction?: \"right\" | \"left\" | \"up\" | \"down\", bulge?: 0.22})",
+   "flat": "Same: solid, hard-edged bands.",
+   "seconds": 1.4,
+   "demo_source": "(t, env) => curveSweep({ ...demoPair(t, env, 1.1, 0.15), env })"
+  },
+  {
+   "id": "push-slide",
+   "n": 12,
+   "name": "Push / slide",
+   "group": "transition",
+   "what": "Shared axis X/Y: the whole layout slides out as the next slides in on the standard easing (a sequence of steps or proof points). The outgoing scene clears the edge (102%) so no sliver lingers; whole-pixel positions; the last frame is the next scene alone. No blur by default; `blur: true` adds a light motion blur at full speed.",
+   "call": "pushSlide({from, to, p, env, direction?: \"left\" | \"right\" | \"up\" | \"down\", blur?: false})  // about dur(\"long2\")",
+   "flat": "Same (no blur by default on any brand).",
+   "seconds": 1.2,
+   "demo_source": "(t, env) => pushSlide({ ...demoPair(t, env, dur(\"long2\"), 0.15), env, direction: \"left\" })"
+  },
+  {
+   "id": "match-cut",
+   "n": 16,
+   "name": "Match cut on position",
+   "group": "transition",
+   "what": "Container transform: the outgoing shot's main shape stays in place while the scenes swap around it (standard easing), morphing to the next shot's shape, size and colour on the emphasized path; the plain-cut swap has no punch-in.",
+   "call": "matchCut({from, to, p, env, rect: {x, y, w, h}, toRect?, color?, toColor?, radius?, toRadius?, swap?: \"push\" | \"cut\"})",
+   "flat": "Same: solid shape (a shadow only where the brand allows dialog shadows).",
+   "seconds": 1.5,
+   "demo_source": "(t, env) => {\n      const s = env.h * 0.34;\n      const rect = { x: env.w * 0.27 - s / 2, y: env.h / 2 - s / 2, w: s, h: s };\n      const s2 = env.h * 0.42;\n      return matchCut({\n        from: besideScene(\"from\", env, \"Before\", \"light\"),\n        to: besideScene(\"to\", env, \"After\", \"dark\"),\n        p: progress(t, 0.15, 1.2),\n        env,\n        rect,\n        toRect: { x: env.w * 0.27 - s2 / 2, y: env.h / 2 - s2 / 2, w: s2, h: s2 },\n        toRadius: env.brand.radius * 3,\n        toColor: emphasis(env.brand, true)\n      });\n    }"
+  },
+  {
+   "id": "ui-to-frame",
+   "n": 19,
+   "name": "UI element becomes the frame",
+   "group": "transition",
+   "what": "Container transform: a UI element (here a search field) lifts, grows to fill the frame on the emphasized easing and becomes the next scene.",
+   "call": "uiToFrame({from, to, p, env, rect: {x, y, w, h}, radius?, color?, label?})",
+   "flat": "Same (the lift shadow only where the brand allows dialog shadows).",
+   "seconds": 1.5,
+   "demo_source": "(t, env) => {\n      const s = searchScene(\"from\", env, \"Ask anything\");\n      return uiToFrame({ from: s.node, to: demoScene(\"to\", env, \"After\", \"brand\"), p: progress(t, 0.15, 1.2), env, rect: s.rect, label: \"Ask anything\" });\n    }"
+  },
+  {
+   "id": "continuous-camera",
+   "n": 20,
+   "name": "No cut: continuous camera",
+   "group": "transition",
+   "what": "One large canvas filmed by a camera that glides between stops (standard easing, zooming out mid-move), with no cuts.",
+   "call": "continuousCamera({scene, size: {w, h}, waypoints: [{t, x, y, scale, dip?}], t, env}); cameraAt(waypoints, t, env) -> {x, y, scale, transform}",
+   "flat": "Same.",
+   "seconds": 3,
+   "demo_source": "(t, env) => {\n      const c = cameraCanvas(env);\n      const [a, b2, c3] = c.centres;\n      return continuousCamera({ scene: c.node, size: c.size, env, t, waypoints: [\n        { t: 0, ...a, scale: 1 },\n        { t: 0.3, ...a, scale: 1 },\n        { t: 1.3, ...b2, scale: 1, dip: 0.35 },\n        { t: 1.7, ...b2, scale: 1 },\n        { t: 2.7, ...c3, scale: 1, dip: 0.35 }\n      ] });\n    }"
+  },
+  {
+   "id": "type-caret",
+   "n": 21,
+   "name": "Typing with a caret",
+   "group": "type",
+   "what": "Letters appear one by one behind a blinking caret, with uneven keystroke timing and short pauses after punctuation. The line keeps its final layout, so nothing shifts while it types. `typingTimes` gives each keystroke's second for sound sync.",
+   "call": "typeCaret({text, t, env, start?: 0, cps?: 15, seed?, caret?: true, caretColor?, size?, color?, weight?, x?, y?, align?}); typingTimes(text, {start, cps, seed}) -> seconds[]",
+   "flat": "Same: solid caret bar, crisp letter entrances (emphasized decelerate; the caret leaves on emphasized accelerate).",
+   "seconds": 3.2,
+   "demo_source": "(t, env) => ground(\"bg\", env, \"light\", [typeCaret({ text: \"Ask anything. Get answers.\", t, env, start: 0.2, size: 112 })])"
+  },
+  {
+   "id": "accent-word",
+   "n": 34,
+   "name": "Accent word",
+   "group": "type",
+   "what": "The words rise into place behind a mask (emphasized decelerate); one word arrives last in a different colour (a brand gradient sliding across it), with a very small pop and an underline drawing in on the standard easing.",
+   "call": "accentWord({text, accent: index | word, t, env, start?: 0, brandMoment?: false, underline?: true, size?, x?, y?, align?})",
+   "flat": "The accent word is the solid emphasis colour (no gradient); the underline stays a solid bar.",
+   "seconds": 2.6,
+   "demo_source": "(t, env) => ground(\"bg\", env, \"light\", [accentWord({ text: \"Answers in seconds, not days.\", accent: \"seconds\", t, env, start: 0.1, size: 112 })])"
+  },
+  {
+   "id": "highlight-band",
+   "n": 35,
+   "name": "Highlight band sweep",
+   "group": "type",
+   "what": "A colour band slides in under a phrase (standard easing) and the phrase turns to the band's readable colour exactly where the band has passed; `style: \"marker\"` draws a lower highlighter stroke instead.",
+   "call": "highlightBand({text, highlight, t, env, start?: 0.3, dur?: 0.55, style?: \"block\" | \"marker\", bandColor?, brandMoment?, size?, x?, y?, align?})",
+   "flat": "Same: a hard-edged solid band.",
+   "seconds": 2.2,
+   "demo_source": "(t, env) => ground(\"bg\", env, \"light\", [highlightBand({ text: \"Know what every customer needs.\", highlight: \"every customer\", t, env, start: 0.5, size: 100 })])"
+  },
+  {
+   "id": "chapter",
+   "n": 36,
+   "name": "Big numbered chapters",
+   "group": "type",
+   "what": "A huge numeral (\"01.\") rolls up digit by digit like an odometer (emphasized decelerate), its dot settles in without a bounce, a rule draws in and the chapter title rises beside it; the next chapter rolls the digits on and swaps the title. Only for films with 3 or more proof points.",
+   "call": "chapter({n, title, t, env, start?: 0, from?, fromTitle?, kicker?, size?, x?, y?, tone?: \"light\" | \"dark\"})",
+   "flat": "Numerals in solid primary instead of a gradient.",
+   "seconds": 3.4,
+   "demo_source": "(t, env) => ground(\"bg\", env, \"light\", [t < 1.9 ? chapter({ n: 1, title: \"The problem\", t, env, start: 0.1 }) : chapter({ n: 2, from: 1, title: \"The fix\", fromTitle: \"The problem\", t, env, start: 1.9 })])"
+  },
+  {
+   "id": "chat-stream",
+   "n": 39,
+   "name": "Chat typing and streaming",
+   "group": "ui",
+   "what": "A chat window: the question is typed into the input with a caret, sent with a button dip, lands as a bubble, three dots think, then the answer streams in word by word.",
+   "call": "chatStream({t, env, question, answer, history?: [{from, text}], title?, placeholder?, start?: 0.3, cps?: 24, wps?: 7, x?, y?, w?, h?})",
+   "flat": "Same: solid bubbles and a solid caret; no glows. Bubbles and the window settle in without a bounce.",
+   "seconds": 6,
+   "demo_source": "(t, env) => demoBackdrop(env, [chatStream({\n      t,\n      env,\n      title: \"Assistant\",\n      question: \"Which region grew fastest last month?\",\n      answer: \"North grew fastest: revenue rose 18% on more repeat orders, while South held steady.\",\n      start: 0.4\n    })])"
+  },
+  {
+   "id": "thinking-steps",
+   "n": 40,
+   "name": "Thinking states",
+   "group": "ui",
+   "what": "Status lines appear one after another (settle spring, no bounce); the working line shimmers beside a spinner and turns into a check as the next begins.",
+   "call": "thinkingSteps({t, env, steps: string[], start?: 0.2, each?: 0.9, title?, x?, y?, w?})",
+   "flat": "The shimmer is a hard-edged band of the primary colour sweeping through the letters (clip, no gradient).",
+   "seconds": 4.4,
+   "demo_source": "(t, env) => demoBackdrop(env, [thinkingSteps({ t, env, title: \"Working on it\", steps: [\"Reading the question\", \"Gathering information\", \"Comparing results\", \"Writing the answer\"] })])"
+  },
+  {
+   "id": "cards-build",
+   "n": 41,
+   "name": "Cards build in with stagger",
+   "group": "ui",
+   "what": "List items or cards build in one after another with a small stagger (40 ms stretched, from the motion tokens): they rise and fade in on the settle spring, almost no overshoot, in a list or a grid.",
+   "call": "cardsBuild({t, env, items: [{title, detail?, value?, icon?}], start?: 0.2, span?: seconds over which to spread them (default: staggerStep() apart), columns?: 1, x?, y?, w?, cardH?: 150, gap?: 24})",
+   "flat": "Same: solid cards; shadows only where the brand allows.",
+   "seconds": 2.4,
+   "demo_source": "(t, env) => demoBackdrop(env, [cardsBuild({ t, env, items: [\n      { title: \"North\", detail: \"12 new leads\", value: \"+18%\", icon: \"chart\" },\n      { title: \"South\", detail: \"9 new leads\", value: \"+11%\", icon: \"users\" },\n      { title: \"East\", detail: \"7 new leads\", value: \"+6%\", icon: \"mail\" },\n      { title: \"West\", detail: \"4 new leads\", value: \"+2%\", icon: \"calendar\" }\n    ] })])"
+  },
+  {
+   "id": "button-press",
+   "n": 43,
+   "name": "Button press and state change",
+   "group": "ui",
+   "what": "The cursor glides in (standard easing) and presses a button (scale dip, ripple inside); the button turns to the success colour and widens on the settle spring as its label changes to a check and the new state.",
+   "call": "buttonPress({t, env, label, doneLabel, at?: 1.0, x?, y?, size?: 44, cursor?: true, from?: {x, y}, doneColour?})",
+   "flat": "The ripple is a solid tint circle; no glow.",
+   "seconds": 2.8,
+   "demo_source": "(t, env) => {\n      const b = env.brand;\n      return demoBackdrop(env, [\n        panel(\"card\", b, { left: px(env.w / 2 - 520), top: px(env.h / 2 - 260), width: \"1040px\", height: \"520px\", padding: \"60px 64px\", display: \"flex\", flexDirection: \"column\" }, [\n          words(\"t\", b, \"Weekly summary\", 56, { weight: 700 }),\n          words(\"d\", b, \"Ready to send to the team\", 36, { body: true, weight: 500, color: b.muted }, { marginTop: \"18px\" })\n        ]),\n        buttonPress({ t, env, label: \"Send\", doneLabel: \"Sent\", at: 1.1, x: env.w / 2, y: env.h / 2 + 110 })\n      ]);\n    }"
+  },
+  {
+   "id": "gauge-count",
+   "n": 44,
+   "name": "Gauge and number count-up",
+   "group": "ui",
+   "what": "A dial sweeps round while the number in its middle counts up (emphasized decelerate: fast, then a long settle); plain count-up figures (prefix, suffix, decimals, separators) for stat rows.",
+   "call": "gauge({t, env, value, max?: 100, start?, dur?: 1.6, format?: {prefix, suffix, decimals, separator, point}, label?, x?, y?, size?: 560}); countUp({t, env, value, key?, from?, start?, dur?, format?, size?, label?, x?, y?, align?})",
+   "flat": "The arc is solid primary with a hard head dot (no gradient, no halo).",
+   "seconds": 2.6,
+   "demo_source": "(t, env) => demoBackdrop(env, [\n      gauge({ t, env, value: 87, label: \"Quality score\", x: env.w * 0.33, y: env.h * 0.5, size: 600 }),\n      countUp({ key: \"calls\", t, env, value: 1284, label: \"Calls reviewed\", x: env.w * 0.6, y: env.h * 0.36, align: \"left\", start: 0.35 }),\n      countUp({ key: \"revenue\", t, env, value: 48.2, format: { prefix: \"$\", suffix: \"k\", decimals: 1 }, label: \"Revenue\", x: env.w * 0.6, y: env.h * 0.64, align: \"left\", start: 0.5, colour: env.brand.primary })\n    ])"
+  },
+  {
+   "id": "chart-draw",
+   "n": 45,
+   "name": "Charts drawing on",
+   "group": "ui",
+   "what": "A chart panel whose lines draw left to right on the standard easing, the main series as a filled area with a dot and a value tag riding its head.",
+   "call": "chartDraw({t, env, series: [{values, label?, colour?}], labels?, kind?: 'area'|'line', start?, dur?: 1.8, title?, format?, x?, y?, w?, h?, min?, max?})",
+   "flat": "The area is a solid tint (no fade), the head dot has no halo.",
+   "seconds": 2.8,
+   "demo_source": "(t, env) => demoBackdrop(env, [chartDraw({ t, env, series: DEMO_SERIES, labels: MONTHS, title: \"Revenue by month\", format: { prefix: \"$\", suffix: \"k\" } })])"
+  },
+  {
+   "id": "macro-zoom",
+   "n": 46,
+   "name": "Macro zoom on one control",
+   "group": "ui",
+   "what": "The camera pushes into one control of a screen on the emphasized path until it fills the frame, and a focus ring settles around it without a bounce.",
+   "call": "macroZoom({t, env, scene: Node, rect: {x, y, w, h}, start?: 0.3, dur?: 1.4, fill?: 0.62, ring?: true})",
+   "flat": "Same: a solid ring.",
+   "seconds": 2.8,
+   "demo_source": "(t, env) => {\n      const d = demoDashboard(demoEnv(env));\n      return fitDemo(env, macroZoom({ t, env: demoEnv(env), scene: d.node, rect: d.button }));\n    }"
+  },
+  {
+   "id": "zoom-pull-back",
+   "n": 47,
+   "name": "Zoom in, then pull back",
+   "group": "ui",
+   "what": "Starts close on a detail, drifting in, then pulls back on the standard easing to reveal the whole screen.",
+   "call": "zoomPullBack({t, env, scene: Node, rect: {x, y, w, h}, start?: 0, hold?: 0.9, dur?: 1.3, fill?: 0.7})",
+   "flat": "Same (a camera move only).",
+   "seconds": 2.8,
+   "demo_source": "(t, env) => {\n      const d = demoDashboard(demoEnv(env));\n      return fitDemo(env, zoomPullBack({ t, env: demoEnv(env), scene: d.node, rect: d.cards[0] }));\n    }"
+  },
+  {
+   "id": "camera-follow",
+   "n": 49,
+   "name": "Camera follows the cursor",
+   "group": "ui",
+   "what": "The cursor glides across a screen and clicks a card while the camera pushes in and follows it (standard easing); the card changes state.",
+   "call": "cameraFollow({t, env, scene: Node | (t) => Node, path: [{t, x, y, click?}], zoom?: 1.7, lag?: 0.3})",
+   "flat": "Same: a hard ripple ring.",
+   "seconds": 3.6,
+   "demo_source": "(t, env) => {\n      const e = demoEnv(env);\n      const d = demoDashboard(e);\n      const c = d.cards[1];\n      const r = d.rows[1];\n      const path = [{ t: 0.3, x: 1500, y: 960 }, { t: 1.4, x: c.x + c.w * 0.5, y: c.y + c.h * 0.55, click: true }, { t: 2.6, x: r.x + r.w * 0.3, y: r.y + r.h * 0.5, click: true }, { t: 3.4, x: r.x + r.w * 0.45, y: r.y + r.h * 1.1 }];\n      return fitDemo(env, cameraFollow({ t, env: e, path, zoom: 1.65, scene: (tt) => demoDashboard(e, 99, tt >= 2.6 ? 11 : tt >= 1.4 ? 1 : -1).node }));\n    }"
+  },
+  {
+   "id": "line-icon-morph",
+   "n": 56,
+   "name": "Line icon drawn on, then morphs",
+   "group": "shape",
+   "what": "A line icon on a tile draws itself by stroke; as the words beside it change, a lock's shackle opens and shuts (settle spring, no bounce) and new icons (check, bolt, chat) undraw the old one and draw on.",
+   "call": "lineIconMorph(t, env, {steps: [{at, icon: \"lock\"|\"check\"|\"bolt\"|\"chat\", open?, word?}], x?, y?, size?, color?}); lineIconSvg(icon, {draw, open, color, width})",
+   "flat": "Same: hard strokes on a flat tile; the state change rings are solid outlines.",
+   "seconds": 5,
+   "demo_source": "(t, env) => layer(\"demo\", [lineIconMorph(t, env, { steps: [\n      { at: 0, icon: \"lock\", open: false, word: \"Private\" },\n      { at: 1, icon: \"lock\", open: true, word: \"Shared\" },\n      { at: 1.7, icon: \"lock\", open: false, word: \"Secure\" },\n      { at: 2.5, icon: \"check\", word: \"Verified\" },\n      { at: 3.3, icon: \"bolt\", word: \"Instant\" },\n      { at: 4.1, icon: \"chat\", word: \"Answered\" }\n    ] })], { background: env.brand.background })"
+  },
+  {
+   "id": "type-to-ui",
+   "n": 57,
+   "name": "Type morphs into UI",
+   "group": "shape",
+   "what": "Big letters (\"AI\") melt into a pill-shaped prompt field with a send button (emphasized path, no overshoot), which reshapes into a chat greeting bubble that types its line beside an assistant avatar.",
+   "call": "typeToUi(t, env, {word?, placeholder?, greeting?, x?, y?, at?})",
+   "flat": "The letters squeeze into the pill without blur; every shape is a solid fill with a hard border.",
+   "seconds": 4.2,
+   "demo_source": "(t, env) => layer(\"demo\", [typeToUi(t, env, { word: \"AI\" })], { background: env.brand.background })"
+  },
+  {
+   "id": "logo-from-dot",
+   "n": 64,
+   "name": "Logo built from a dot",
+   "group": "shape",
+   "what": "A dot settles in and grows into a ring; the ring steps aside while the logo slides out from behind it through a mask (standard easing), ending as a ring-and-logo lockup.",
+   "call": "logoFromDot(t, env, {color?, ring?, logoW?, logoH?, gap?, ground?, at?})  // env.logo",
+   "flat": "Same: a solid dot and ring.",
+   "seconds": 3,
+   "demo_source": "(t, env) => logoFromDot(t, env, {})"
+  },
+  {
+   "id": "shared-axis-z",
+   "n": 68,
+   "name": "Shared axis Z (deeper / back out)",
+   "group": "transition",
+   "what": "Going deeper into something or coming back out: scale and fade together. A scene's ground comes from its root node's background (else the brand's): it stays full-frame (crossfading when the two differ) and only the content scales, so nothing reads as a card. \"in\": the old content grows to 1.06 as it fades out over the first 35%, the new content grows from 0.92 as it fades in; \"out\" mirrors it. The two scenes' contents are never on screen together.",
+   "call": "sharedAxisZ({from, to, p, env, direction?: \"in\" | \"out\", ground?})  // about dur(\"long2\") to dur(\"long4\")",
+   "flat": "Same: a plain fade and scale over the brand's solid ground (no blur, no glow).",
+   "seconds": 2.6,
+   "demo_source": "(t, env) => {\n      const deep = demoScene(\"deep\", env, \"Details\", \"brand\");\n      const top = demoScene(\"top\", env, \"Overview\", \"light\");\n      return t < 1.3 ? sharedAxisZ({ from: top, to: deep, p: progress(t, 0.25, dur(\"long4\")), env, direction: \"in\" }) : sharedAxisZ({ from: deep, to: top, p: progress(t, 1.55, dur(\"long4\")), env, direction: \"out\" });\n    }"
+  },
+  {
+   "id": "fade-through",
+   "n": 69,
+   "name": "Fade through",
+   "group": "transition",
+   "what": "Changing topic with no shared element: the old scene fades out fully (emphasized accelerate, gone by 40%), then the new one fades in while growing from 0.92 to full size (emphasized decelerate). No ghosting: the two never overlap.",
+   "call": "fadeThrough({from, to, p, env, ground?})  // about dur(\"long2\")",
+   "flat": "Same: a plain fade over the brand's solid ground.",
+   "seconds": 1.5,
+   "demo_source": "(t, env) => fadeThrough({ ...demoPair(t, env, dur(\"long4\"), 0.3), env })"
+  },
+  {
+   "id": "line-reveal",
+   "n": 70,
+   "name": "Masked line reveal",
+   "group": "type",
+   "what": "The main headline move: each line rises from behind a mask, one after another (emphasized decelerate, about 120 ms apart), and can rise out again the same way. Lines of 6 words or fewer read best.",
+   "call": "lineReveal({lines: string[], t, env, start?: 0, stagger?: ms(120), riseDur?: dur(\"long2\"), out?: seconds, outDur?: dur(\"medium4\"), size?, color?, weight?: 700, body?, x?, y?, align?})",
+   "flat": "Same: solid type in the brand's display font, a hard mask edge.",
+   "seconds": 3.2,
+   "demo_source": "(t, env) => ground(\"bg\", env, \"light\", [lineReveal({ lines: [\"Every call reviewed.\", \"Every answer found.\", \"In one place.\"], t, env, start: 0.15, out: 2.4, size: 112 })])"
+  },
+  {
+   "id": "device-frame",
+   "n": 71,
+   "name": "Device whose screen becomes the frame",
+   "group": "ui",
+   "what": "The classic product shot: a device rises into place showing the product screen, then the camera pushes in until the screen's content exactly fills the frame and the device leaves it, so the screen becomes the next shot. The device follows the frame: a laptop (16:10 screen) in landscape, a phone in portrait for a mobile layout, else a frameless rounded screen card (portrait and square). Rebuilt UI passed as a builder lays out natively at the screen's own size, so its text wraps and nothing is cut; a screenshot shows the whole `crop` region (the caller snaps it to whole elements) with a little ground around it, scaled to fit, never cut further. Never stretched; pixel-sharp.",
+   "call": "deviceFrame({t, env, screen: ((size: {w, h}) => Node) | image path | Node, start?: 0, enterDur?: dur(\"long4\"), becomeAt?: seconds, becomeDur?: dur(\"long4\"), device?: \"auto\" | \"laptop\" | \"phone\" | \"card\", layout?: \"desktop\" | \"mobile\", crop?: {x, y, w, h} (shares of the screenshot: the region the shot is about, snapped to whole elements by the caller), cropPad?: image px of ground around the region (default 2% of its longer side), fill?: the ground colour around it, screenSize?: {w, h} (the screenshot's or Node's natural size), x?, y?, w?, ground?})  // a builder is called with the frame's size (laptop, card) or the phone screen's size",
+   "flat": "Solid deep-tone bezel or phone body with a hard rim (the card: a hard line edge), a solid base and notch; no gloss, gradient or soft shadow (a soft shadow only where the brand allows card shadows). The screen's ground around contained content is a solid colour.",
+   "seconds": 3.4,
+   "demo_source": "(t, env) => {\n      const b = env.brand;\n      if (env.w > env.h * 1.05) {\n        const screen = env.screen || ((size) => fitDemo({ ...env, w: size.w, h: size.h }, demoDashboard(demoEnv(env)).node));\n        return deviceFrame({ t, env, screen, start: 0.1, becomeAt: 1.8 });\n      }\n      const chat = (size) => layer(\"chat-screen\", [chatStream({\n        t: t + 2.6,\n        env: { ...env, w: size.w, h: size.h },\n        title: \"Assistant\",\n        question: \"Which region grew fastest last month?\",\n        answer: \"North grew fastest: revenue rose 18% on more repeat orders, while South held steady.\",\n        start: 0.2,\n        x: size.w * 0.06,\n        y: size.h * 0.05,\n        w: size.w * 0.88,\n        h: size.h * 0.9\n      })], { background: b.background });\n      return deviceFrame({ t, env, screen: chat, start: 0.1, becomeAt: 1.8 });\n    }"
+  }
+ ]
+}

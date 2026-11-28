@@ -1,0 +1,23 @@
+{
+ "about": "A fictional workspace market for tests: field-service scheduling and dispatch software for trades businesses.",
+ "topics": [
+  {"label": "Field service management", "weight": 40, "core": true,
+   "words": ["field service", "field service management", "fsm", "dispatch software", "service dispatch", "technician scheduling", "work order*", "mobile workforce"], "core_with": []},
+  {"label": "Scheduling and routing", "weight": 30, "core": true,
+   "words": ["route optimization", "route optimisation", "route planning", "scheduling software", "job scheduling", "appointment scheduling", "smart scheduling", "fleet routing", "drive time"], "core_with": []},
+  {"label": "Home services trades", "weight": 35, "core": true,
+   "words": ["hvac", "plumbing", "plumber*", "electrician*", "pest control", "home services", "roofing"], "core_with": []},
+  {"label": "Maintenance in facilities", "weight": 15, "core": false,
+   "words": ["maintenance"], "core_with": ["facility", "facilities", "commercial", "building*", "equipment", "asset*"]},
+  {"label": "Field labour regulation", "weight": 25, "core": false,
+   "words": ["osha", "health and safety", "heat safety", "right to repair", "working time", "worker classification", "lone worker*", "gps tracking"],
+   "core_with": ["technician*", "field worker*", "contractor*", "dispatch*", "service van*", "fleet*", "trades*", "equipment"]},
+  {"label": "Contractors and small business", "weight": 15, "core": false,
+   "words": ["contractor", "small business", "small businesses", "smb", "franchise"], "core_with": []},
+  {"label": "Customer channels", "weight": 15, "core": false,
+   "words": ["sms", "texting", "text message", "customer portal", "online booking"], "core_with": []}
+ ],
+ "ambiguous_names": ["swift", "crew", "beacon"],
+ "news_terms": ["field service", "dispatch", "scheduling", "technicians"],
+ "news_region": "GB"
+}

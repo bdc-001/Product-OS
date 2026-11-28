@@ -1,0 +1,108 @@
+# Hosted-style stack: Postgres, Redis (session cache), API (with the inline worker and scheduler) and web.
+#   APP_ENCRYPTION_KEY=$(python3 -c "import base64,os;print(base64.urlsafe_b64encode(os.urandom(32)).decode())") docker compose up --build
+#   (a Fernet key: 32 random bytes, URL-safe base64, 44 characters)
+# Defaults to single-user local mode. For a hosted install set ENVIRONMENT=production, AUTH_MODE=native,
+# AUTH_TOKEN_SECRETS and the Bark settings (emails); production refuses to boot without them. Google and
+# Microsoft sign-in also need AUTHN_BASE_URL (docs/runbook.md).
+services:
+  db:
+    restart: unless-stopped
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: productos
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-productos}
+      POSTGRES_DB: productos
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U productos -d productos"]
+      interval: 5s
+      retries: 10
+
+  # Session cache only (nothing durable): no volume, memory capped, evicts least-recently-used keys.
+  redis:
+    restart: unless-stopped
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru"]
+
+  api:
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      DATABASE_URL: postgresql://productos:${POSTGRES_PASSWORD:-productos}@db:5432/productos
+      APP_ENCRYPTION_KEY: ${APP_ENCRYPTION_KEY:?Set APP_ENCRYPTION_KEY}
+      AUTH_MODE: ${AUTH_MODE:-local}
+      AUTH_TOKEN_SECRETS: ${AUTH_TOKEN_SECRETS:-}       # signs session tokens (secret; "<key id>:<secret>")
+      AUTH_COOKIE_SECURE: ${AUTH_COOKIE_SECURE:-true}    # false only for http://localhost
+      BARK_URL: ${BARK_URL:-}                            # emails: sign-up, invitations, password reset
+      BARK_TENANT: ${BARK_TENANT:-productos}
+      BARK_SERVICE_NAME: ${BARK_SERVICE_NAME:-productos}
+      BARK_FROM_EMAIL: ${BARK_FROM_EMAIL:-}
+      AUTHN_BASE_URL: ${AUTHN_BASE_URL:-}                # Google / Microsoft sign-in through an authn OAuth gateway
+      MICROSOFT_TRUSTED_TENANTS: ${MICROSOFT_TRUSTED_TENANTS:-}  # "<tenant id>=example.com|example.org" (app/sso.py)
+      SSO_ONLY_DOMAINS: ${SSO_ONLY_DOMAINS:-}                    # domains that never use a password
+      # Secrets from AWS Secrets Manager (app/config.py AwsSecretSource): BARK_API_KEY is never set
+      # here; AWS_SECRET_KEYS maps it to the shared secret's POST_CALL_INTERNAL_SECRET_KEY.
+      SECRETS_SOURCE: ${SECRETS_SOURCE:-}                # "aws" turns it on
+      AWS_SECRET_ID: ${AWS_SECRET_ID:-}                  # e.g. prod
+      AWS_SECRET_REGION: ${AWS_SECRET_REGION:-us-east-1}
+      AWS_SECRET_KEYS: ${AWS_SECRET_KEYS:-bark_api_key=POST_CALL_INTERNAL_SECRET_KEY}
+      AWS_KEY: ${AWS_KEY:-}                              # secret
+      AWS_SECRET: ${AWS_SECRET:-}                        # secret
+      ALLOWED_ORIGINS: ${PUBLIC_APP_URL:-http://localhost:3000}
+      PUBLIC_APP_URL: ${PUBLIC_APP_URL:-http://localhost:3000}
+      RUN_WORKER: inline
+      RUN_SCHEDULER: "true"
+      GIT_HTTPS_HOST: ${GIT_HTTPS_HOST:-bitbucket.org}
+      GIT_HTTPS_USERNAME: ${GIT_HTTPS_USERNAME:-}
+      GIT_HTTPS_TOKEN: ${GIT_HTTPS_TOKEN:-}
+      TRUSTED_REPO_PREFIXES: ${TRUSTED_REPO_PREFIXES:-}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+      INTERNAL_WORKSPACE_SLUG: ${INTERNAL_WORKSPACE_SLUG:-internal}
+      READONLY_DATABASE_URL: ${READONLY_DATABASE_URL:-}
+      ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-}  # failure alerts (secret; docs/runbook.md section 12)
+      RETENTION_RUNS_DAYS: ${RETENTION_RUNS_DAYS:-90}
+      RETENTION_LLM_USAGE_DAYS: ${RETENTION_LLM_USAGE_DAYS:-90}
+      RETENTION_CLIQ_DAYS: ${RETENTION_CLIQ_DAYS:-90}
+      RETENTION_JIRA_ARCHIVED_DAYS: ${RETENTION_JIRA_ARCHIVED_DAYS:-180}
+      RETENTION_ISSUE_CHANGES_DAYS: ${RETENTION_ISSUE_CHANGES_DAYS:-180}
+      RETENTION_SIGNALS_DAYS: ${RETENTION_SIGNALS_DAYS:-365}
+      RETENTION_PRICING_DAYS: ${RETENTION_PRICING_DAYS:-90}
+      RETENTION_SNAPSHOTS_KEEP: ${RETENTION_SNAPSHOTS_KEEP:-5}
+    volumes:
+      - appdata:/srv/data
+    # Launch films: the film agent's commands run in bubblewrap (services/brag_runner.py), which needs user, mount, pid
+    # and net namespaces (nested) inside this container: Docker's default seccomp profile plus only those calls, an
+    # AppArmor profile that allows them (deploy/loop-film-sandbox.apparmor, loaded on the host first) and an unmasked
+    # /proc (bubblewrap mounts its own). docs/runbook.md section 13.
+    security_opt:
+      - seccomp=./deploy/brag-seccomp.json
+      - apparmor=${FILM_SANDBOX_APPARMOR:-loop-film-sandbox}
+      - systempaths=unconfined
+
+  web:
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        NEXT_PUBLIC_AUTH_MODE: ${AUTH_MODE:-local}  # built into the pages: the same value as the API's
+    depends_on:
+      - api
+    environment:
+      BACKEND_URL: http://api:8000
+    ports:
+      # Loopback only by default: local mode has no sign-in. Publish it (WEB_PORT=0.0.0.0:3000) only with AUTH_MODE=native.
+      - "${WEB_PORT:-127.0.0.1:3000}:3000"
+
+volumes:
+  pgdata:
+  appdata:

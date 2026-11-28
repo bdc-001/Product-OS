@@ -1,0 +1,355 @@
+{
+ "about": "The feature-launch motion grammar for /brag films (Apple and Google product-film style). The only source of truth: build_fx.mjs builds the launch bundle (fx-launch.js) and its catalogue from `effects`; backend/scripts/brag_grammar.py checks a run's hand-overs against `relations` and `limits`. Effects not listed here never reach a launch pack. A relation's `duration` names its token range: a hand-over lasts at least the first token x the lowest film stretch and at most the second x the highest. `durations_ms` and `film_stretch_range` mirror fx/tokens.ts (a test keeps them equal).",
+ "effects": [
+  "cut-on-beat",
+  "match-cut",
+  "ui-to-frame",
+  "continuous-camera",
+  "macro-zoom",
+  "zoom-pull-back",
+  "push-slide",
+  "shared-axis-z",
+  "fade-through",
+  "iris",
+  "shape-reveal",
+  "curve-sweep",
+  "color-bloom",
+  "line-reveal",
+  "accent-word",
+  "highlight-band",
+  "type-caret",
+  "chat-stream",
+  "thinking-steps",
+  "type-to-ui",
+  "cards-build",
+  "button-press",
+  "gauge-count",
+  "chart-draw",
+  "camera-follow",
+  "chapter",
+  "line-icon-morph",
+  "logo-from-dot",
+  "device-frame"
+ ],
+ "relations": {
+  "next-point": {
+   "when": "The next point within an act",
+   "transitions": [
+    "cut-on-beat"
+   ],
+   "kind": "default",
+   "note": "A hard cut on the beat, no punch-in."
+  },
+  "container": {
+   "when": "A card, field or row becomes the next screen",
+   "transitions": [
+    "match-cut",
+    "ui-to-frame"
+   ],
+   "kind": "decorative",
+   "note": "Container transform: the shared element carries across the cut while its contents swap. The signature move.",
+   "duration": [
+    "long2",
+    "extraLong1"
+   ]
+  },
+  "same-screen": {
+   "when": "Staying on the same screen",
+   "transitions": [
+    "continuous-camera",
+    "macro-zoom",
+    "zoom-pull-back"
+   ],
+   "kind": "decorative",
+   "note": "Camera continuity: no cut, the camera moves on the one screen.",
+   "duration": [
+    "long2",
+    "extraLong4"
+   ]
+  },
+  "sequence": {
+   "when": "Moving through a sequence: steps, a list of proof points",
+   "transitions": [
+    "push-slide"
+   ],
+   "kind": "decorative",
+   "note": "Shared axis X/Y, without blur.",
+   "duration": [
+    "medium2",
+    "long2"
+   ]
+  },
+  "depth": {
+   "when": "Going deeper into something or coming back out",
+   "transitions": [
+    "shared-axis-z"
+   ],
+   "kind": "decorative",
+   "note": "Shared axis Z: scale and fade together.",
+   "duration": [
+    "medium2",
+    "long2"
+   ]
+  },
+  "topic": {
+   "when": "Changing topic with no shared element",
+   "transitions": [
+    "fade-through"
+   ],
+   "kind": "decorative",
+   "note": "Fade through: the old scene fades out fully, then the new one fades in; the two never overlap (no ghosting).",
+   "duration": [
+    "medium2",
+    "long2"
+   ]
+  },
+  "reveal": {
+   "when": "The product reveal",
+   "transitions": [
+    "iris",
+    "shape-reveal"
+   ],
+   "kind": "reveal",
+   "note": "Exactly once. shape-reveal only with shape: \"circle\". When the colour moment is the reveal (a colour bloom into the product), write one reveal hand-over with \"colour\": true and a colour-moment transition: it counts as the reveal and the colour moment, and as one designed transition for spacing.",
+   "duration": [
+    "long2",
+    "extraLong2"
+   ]
+  },
+  "colour-moment": {
+   "when": "Problem to solution (optional)",
+   "transitions": [
+    "curve-sweep",
+    "color-bloom"
+   ],
+   "kind": "colour",
+   "note": "At most once in the film: the one brand-colour wash.",
+   "duration": [
+    "long2",
+    "extraLong2"
+   ]
+  }
+ },
+ "limits": {
+  "decorative_types": 3,
+  "reveals": 1,
+  "colour_moments": 1,
+  "snap_seconds": 0.15,
+  "designed_gap_seconds": 4.0,
+  "hold_after_seconds": 1.5
+ },
+ "animations": [
+  {
+   "use": "Headlines",
+   "pieces": [
+    "line-reveal"
+   ],
+   "note": "The masked line reveal: each line rises from behind a mask, one after another. The main type move."
+  },
+  {
+   "use": "Emphasis",
+   "pieces": [
+    "accent-word",
+    "highlight-band"
+   ],
+   "note": "Accent word in a solid colour; highlight band (the marker style)."
+  },
+  {
+   "use": "AI moments",
+   "pieces": [
+    "type-caret",
+    "chat-stream",
+    "thinking-steps",
+    "type-to-ui"
+   ],
+   "note": ""
+  },
+  {
+   "use": "Product proof",
+   "pieces": [
+    "cards-build",
+    "button-press",
+    "gauge-count",
+    "chart-draw",
+    "camera-follow"
+   ],
+   "note": "Cards with a small stagger and almost no overshoot."
+  },
+  {
+   "use": "Structure",
+   "pieces": [
+    "chapter"
+   ],
+   "note": "Numbered chapters, only for films with 3 or more proof points."
+  },
+  {
+   "use": "Trust",
+   "pieces": [
+    "line-icon-morph"
+   ],
+   "note": "A line icon drawn on, then morphing (a lock)."
+  },
+  {
+   "use": "Logo",
+   "pieces": [
+    "logo-from-dot"
+   ],
+   "note": ""
+  },
+  {
+   "use": "Device",
+   "pieces": [
+    "device-frame"
+   ],
+   "note": "A device whose screen becomes the frame, chosen by the frame's shape: landscape a laptop (its screen 16:10); portrait a phone if the screen is a mobile layout, else a frameless rounded screen card cropped to the part that matters; square the screen card. Never stretch a screen's proportions."
+  }
+ ],
+ "durations_ms": {
+  "short1": 50,
+  "short2": 100,
+  "short3": 150,
+  "short4": 200,
+  "medium1": 250,
+  "medium2": 300,
+  "medium3": 350,
+  "medium4": 400,
+  "long1": 450,
+  "long2": 500,
+  "long3": 550,
+  "long4": 600,
+  "extraLong1": 700,
+  "extraLong2": 800,
+  "extraLong3": 900,
+  "extraLong4": 1000
+ },
+ "film_stretch_range": [
+  1.2,
+  1.5
+ ],
+ "storyboard": {
+  "about": "Storyboard principles every launch film follows (the checker reads `limits`; the README renders `principles`).",
+  "principles": [
+   "One hero per frame, filling 40-60% of it. To show detail, zoom in rather than shrink the UI.",
+   "Every line gets a picture that makes it true. Before any layout, write the visual idea for each line: \"buried\" means things pile on top of the subject; \"waiting\" means time visibly passing. A label is not a picture.",
+   "One spine object travels through the whole film and changes state in every act (for example the buyer's question, a request, a document).",
+   "Shot sizes in sequence: wide to establish (the device), medium for the window, close-up for the detail. Never hold a whole screen while asking the viewer to read one cell.",
+   "Three layers in every frame: a ground, a context layer (UI or scene, may be dimmed) and the focal element.",
+   "A colour script: dark for the problem, light from the reveal onward, with at most one colour moment.",
+   "Real product screens prove claims: the reveal, trust and admin beats show the product's actual screens, not icons.",
+   "Keywords on screen, sentences in captions: on-screen text of 4 words or fewer that never repeats the caption; captions at 40-48 px.",
+   "One main action per shot (typing, building, pressing, counting, or a camera move with a reason), followed by a settle. Aim for no more than 30-35% nearly still frames, counted on content motion: a frame is moving when any element visibly changes (a line typing, a bar filling, a row building). Reach it with the content's own action, never with camera drift."
+  ],
+  "limits": {
+   "hero_share": [
+    0.4,
+    0.6
+   ],
+   "text_px": {
+    "ui": 28,
+    "headline": 96,
+    "caption": [
+     40,
+     48
+    ]
+   },
+   "keyword_words": 4,
+   "end_card_words": 10,
+   "still_share_max": 0.35,
+   "still_share_aim": [
+    0.3,
+    0.35
+   ]
+  },
+  "shot_sizes": [
+   "wide",
+   "medium",
+   "close",
+   "macro"
+  ],
+  "actions": [
+   "typing",
+   "building",
+   "pressing",
+   "counting",
+   "camera",
+   "reveal",
+   "footage"
+  ],
+  "tones": [
+   "dark",
+   "light",
+   "colour"
+  ],
+  "proof_beats": [
+   "reveal",
+   "trust",
+   "admin"
+  ],
+  "acts": [
+   "hook",
+   "stakes",
+   "promise",
+   "proof",
+   "payoff"
+  ],
+  "motion_guidance": {
+   "intro": "Motion that serves the shot. Choose your own moves; the list below names what spoils a film, not what to use.",
+   "do": [
+    "One motion language for the whole film: the motion tokens, the same kind of move for the same purpose, so the film feels made by one hand.",
+    "Every move has a reason: the camera moves to reveal a detail, to follow an action or to connect two things; otherwise it holds. Holds, pushes, pull-backs, tracks, follows and content builds are all yours to choose.",
+    "Let most shots be carried by what happens in them (typing, building, a press, a count, footage), with the camera still or barely moving."
+   ],
+   "avoid": [
+    "The same move on every shot, such as a slow push-in on each screen: it reads as a template and flattens every moment into one.",
+    "Camera drift or zoom added only so a frame is not still. A hold while something is read is right.",
+    "Zooming or moving while the viewer is reading text, and moving in and then out on the same shot.",
+    "Several unrelated moves at once, or random changes of direction; moves that are still drifting when the cut comes (settle first, or hand over through the transition)."
+   ]
+  },
+  "script_guidance": {
+   "intro": "The script sells. It is marketing: the buyer's problem, what it costs them and the outcome they get, never how the feature is configured.",
+   "do": [
+    "Open on the buyer's problem in their own words: a moment they recognise from their working day.",
+    "Make the cost felt: time lost, a decision made late, a customer kept waiting; only what the brief supports.",
+    "Promise the outcome, not the mechanism: what the buyer can now do or know, and how fast.",
+    "Prove it with outcomes the product's screens show; say safety and trust plainly where the brief requires it.",
+    "End on the outcome and one call to action from the brief.",
+    "Plain spoken language: short lines, the buyer's words, technical terms only when the buyer uses them."
+   ],
+   "avoid": [
+    "Configuration and setup: settings paths, menus, connectors, URLs, sign-in steps, permissions to grant, fields to fill.",
+    "Technical internals the buyer does not care about (protocols, servers, APIs), unless the buyer is technical and the brief says so.",
+    "Feature tours, lists of capabilities read out, and filler (seamless, unlock, powerful, effortless).",
+    "Claims, numbers or customers the brief does not support."
+   ]
+  },
+  "sound_guidance": {
+   "intro": "Sound follows picture. Use the studio's sound effects (`sounds.json`) to make the actions felt; choose your own cues.",
+   "do": [
+    "One sound family for the film: the same kind of sound for the same kind of action, so it feels designed.",
+    "Give the main action of each shot its sound where it helps: keys for typing, a click for a press, a soft pop or slide for an element arriving, ticks for a count, a whoosh matched to a transition's direction and length.",
+    "Build to the reveal: a riser into a hit on the music's drop, after a beat of silence.",
+    "Put each cue's peak on its frame (the manifest gives the peak); use another variant when a sound repeats.",
+    "Mix the effects well under the voice (about 18-24 dB below it), a little louder in the gaps; the voice is always clear."
+   ],
+   "avoid": [
+    "A sound on every element or every word: it turns into noise.",
+    "Harsh, loud or cartoon sounds, sudden spikes, and effects that cover a word.",
+    "The same sample repeated identically, and cues that drift off their frame.",
+    "Sound that contradicts the picture (a whoosh with no movement, a click with no press)."
+   ]
+  },
+  "lessons": [
+   "Camera drift or a push-in added to every shot to keep frames moving: it reads as a template. Hold, and let the content act.",
+   "Animated numbers passing through values the screen does not have (a count-up through 28.9% to 31.0%): show the real value, rising or revealed.",
+   "Typing, streaming or a build still running when the cut comes: finish or settle before the cut.",
+   "Text cut by the frame edge, captions over the words of the UI, a badge pushed half out of frame.",
+   "Labels standing in for pictures; slides of centred type on a plain ground; the logo repeated in several scenes.",
+   "Cuts in the middle of a phrase; transitions back to back.",
+   "Blur, glow or a shadow that pops off at the end of a transition on a brand that forbids them.",
+   "Product shots that are mostly empty window or empty ground; a whole screen held while the viewer is asked to read one cell.",
+   "Footage that contradicts the line (daylight for \"late at night\", a visible brand logo on a device).",
+   "Any shape scaled unevenly: a screen, a card or a logo stretched or squashed."
+  ]
+ }
+}

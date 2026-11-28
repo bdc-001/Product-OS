@@ -1,0 +1,3362 @@
+[
+ {
+  "id": "modern-electronic-confident-drop",
+  "genre": "modern electronic",
+  "moods": [
+   "confident",
+   "driving"
+  ],
+  "energy": "high",
+  "instruments": [
+   "warm analog synths",
+   "punchy electronic drums",
+   "sub bass",
+   "plucks"
+  ],
+  "bpm": 116,
+  "shape": "drop",
+  "description": "Confident modern electronic (drop); suits AI and data products, confident launches."
+ },
+ {
+  "id": "modern-electronic-confident-groove",
+  "genre": "modern electronic",
+  "moods": [
+   "confident",
+   "driving"
+  ],
+  "energy": "high",
+  "instruments": [
+   "warm analog synths",
+   "punchy electronic drums",
+   "sub bass",
+   "plucks"
+  ],
+  "bpm": 124,
+  "shape": "groove",
+  "description": "Confident modern electronic (groove); suits AI and data products, confident launches."
+ },
+ {
+  "id": "modern-electronic-optimistic-drop",
+  "genre": "modern electronic",
+  "moods": [
+   "optimistic",
+   "bright"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "warm analog synths",
+   "punchy electronic drums",
+   "sub bass",
+   "plucks"
+  ],
+  "bpm": 116,
+  "shape": "drop",
+  "description": "Optimistic modern electronic (drop); suits AI and data products, confident launches."
+ },
+ {
+  "id": "modern-electronic-optimistic-groove",
+  "genre": "modern electronic",
+  "moods": [
+   "optimistic",
+   "bright"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "warm analog synths",
+   "punchy electronic drums",
+   "sub bass",
+   "plucks"
+  ],
+  "bpm": 124,
+  "shape": "groove",
+  "description": "Optimistic modern electronic (groove); suits AI and data products, confident launches."
+ },
+ {
+  "id": "modern-electronic-energetic-drop",
+  "genre": "modern electronic",
+  "moods": [
+   "energetic",
+   "exciting"
+  ],
+  "energy": "high",
+  "instruments": [
+   "warm analog synths",
+   "punchy electronic drums",
+   "sub bass",
+   "plucks"
+  ],
+  "bpm": 116,
+  "shape": "drop",
+  "description": "Energetic modern electronic (drop); suits AI and data products, confident launches."
+ },
+ {
+  "id": "modern-electronic-energetic-groove",
+  "genre": "modern electronic",
+  "moods": [
+   "energetic",
+   "exciting"
+  ],
+  "energy": "high",
+  "instruments": [
+   "warm analog synths",
+   "punchy electronic drums",
+   "sub bass",
+   "plucks"
+  ],
+  "bpm": 124,
+  "shape": "groove",
+  "description": "Energetic modern electronic (groove); suits AI and data products, confident launches."
+ },
+ {
+  "id": "modern-electronic-focused-drop",
+  "genre": "modern electronic",
+  "moods": [
+   "focused",
+   "calm"
+  ],
+  "energy": "low",
+  "instruments": [
+   "warm analog synths",
+   "punchy electronic drums",
+   "sub bass",
+   "plucks"
+  ],
+  "bpm": 116,
+  "shape": "drop",
+  "description": "Focused modern electronic (drop); suits AI and data products, confident launches."
+ },
+ {
+  "id": "modern-electronic-focused-groove",
+  "genre": "modern electronic",
+  "moods": [
+   "focused",
+   "calm"
+  ],
+  "energy": "low",
+  "instruments": [
+   "warm analog synths",
+   "punchy electronic drums",
+   "sub bass",
+   "plucks"
+  ],
+  "bpm": 124,
+  "shape": "groove",
+  "description": "Focused modern electronic (groove); suits AI and data products, confident launches."
+ },
+ {
+  "id": "modern-electronic-premium-drop",
+  "genre": "modern electronic",
+  "moods": [
+   "premium",
+   "elegant"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "warm analog synths",
+   "punchy electronic drums",
+   "sub bass",
+   "plucks"
+  ],
+  "bpm": 116,
+  "shape": "drop",
+  "description": "Premium modern electronic (drop); suits AI and data products, confident launches."
+ },
+ {
+  "id": "modern-electronic-premium-groove",
+  "genre": "modern electronic",
+  "moods": [
+   "premium",
+   "elegant"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "warm analog synths",
+   "punchy electronic drums",
+   "sub bass",
+   "plucks"
+  ],
+  "bpm": 124,
+  "shape": "groove",
+  "description": "Premium modern electronic (groove); suits AI and data products, confident launches."
+ },
+ {
+  "id": "modern-electronic-playful-drop",
+  "genre": "modern electronic",
+  "moods": [
+   "playful",
+   "fun"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "warm analog synths",
+   "punchy electronic drums",
+   "sub bass",
+   "plucks"
+  ],
+  "bpm": 116,
+  "shape": "drop",
+  "description": "Playful modern electronic (drop); suits AI and data products, confident launches."
+ },
+ {
+  "id": "modern-electronic-playful-groove",
+  "genre": "modern electronic",
+  "moods": [
+   "playful",
+   "fun"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "warm analog synths",
+   "punchy electronic drums",
+   "sub bass",
+   "plucks"
+  ],
+  "bpm": 124,
+  "shape": "groove",
+  "description": "Playful modern electronic (groove); suits AI and data products, confident launches."
+ },
+ {
+  "id": "future-bass-confident-drop",
+  "genre": "future bass",
+  "moods": [
+   "confident",
+   "driving"
+  ],
+  "energy": "high",
+  "instruments": [
+   "supersaw chords",
+   "vocal-free chops",
+   "big snares",
+   "808"
+  ],
+  "bpm": 140,
+  "shape": "drop",
+  "description": "Confident future bass (drop); suits bold, youthful launches with big reveals."
+ },
+ {
+  "id": "future-bass-confident-groove",
+  "genre": "future bass",
+  "moods": [
+   "confident",
+   "driving"
+  ],
+  "energy": "high",
+  "instruments": [
+   "supersaw chords",
+   "vocal-free chops",
+   "big snares",
+   "808"
+  ],
+  "bpm": 150,
+  "shape": "groove",
+  "description": "Confident future bass (groove); suits bold, youthful launches with big reveals."
+ },
+ {
+  "id": "future-bass-optimistic-drop",
+  "genre": "future bass",
+  "moods": [
+   "optimistic",
+   "bright"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "supersaw chords",
+   "vocal-free chops",
+   "big snares",
+   "808"
+  ],
+  "bpm": 140,
+  "shape": "drop",
+  "description": "Optimistic future bass (drop); suits bold, youthful launches with big reveals."
+ },
+ {
+  "id": "future-bass-optimistic-groove",
+  "genre": "future bass",
+  "moods": [
+   "optimistic",
+   "bright"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "supersaw chords",
+   "vocal-free chops",
+   "big snares",
+   "808"
+  ],
+  "bpm": 150,
+  "shape": "groove",
+  "description": "Optimistic future bass (groove); suits bold, youthful launches with big reveals."
+ },
+ {
+  "id": "future-bass-energetic-drop",
+  "genre": "future bass",
+  "moods": [
+   "energetic",
+   "exciting"
+  ],
+  "energy": "high",
+  "instruments": [
+   "supersaw chords",
+   "vocal-free chops",
+   "big snares",
+   "808"
+  ],
+  "bpm": 140,
+  "shape": "drop",
+  "description": "Energetic future bass (drop); suits bold, youthful launches with big reveals."
+ },
+ {
+  "id": "future-bass-energetic-groove",
+  "genre": "future bass",
+  "moods": [
+   "energetic",
+   "exciting"
+  ],
+  "energy": "high",
+  "instruments": [
+   "supersaw chords",
+   "vocal-free chops",
+   "big snares",
+   "808"
+  ],
+  "bpm": 150,
+  "shape": "groove",
+  "description": "Energetic future bass (groove); suits bold, youthful launches with big reveals."
+ },
+ {
+  "id": "future-bass-focused-drop",
+  "genre": "future bass",
+  "moods": [
+   "focused",
+   "calm"
+  ],
+  "energy": "low",
+  "instruments": [
+   "supersaw chords",
+   "vocal-free chops",
+   "big snares",
+   "808"
+  ],
+  "bpm": 140,
+  "shape": "drop",
+  "description": "Focused future bass (drop); suits bold, youthful launches with big reveals."
+ },
+ {
+  "id": "future-bass-focused-groove",
+  "genre": "future bass",
+  "moods": [
+   "focused",
+   "calm"
+  ],
+  "energy": "low",
+  "instruments": [
+   "supersaw chords",
+   "vocal-free chops",
+   "big snares",
+   "808"
+  ],
+  "bpm": 150,
+  "shape": "groove",
+  "description": "Focused future bass (groove); suits bold, youthful launches with big reveals."
+ },
+ {
+  "id": "future-bass-premium-drop",
+  "genre": "future bass",
+  "moods": [
+   "premium",
+   "elegant"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "supersaw chords",
+   "vocal-free chops",
+   "big snares",
+   "808"
+  ],
+  "bpm": 140,
+  "shape": "drop",
+  "description": "Premium future bass (drop); suits bold, youthful launches with big reveals."
+ },
+ {
+  "id": "future-bass-premium-groove",
+  "genre": "future bass",
+  "moods": [
+   "premium",
+   "elegant"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "supersaw chords",
+   "vocal-free chops",
+   "big snares",
+   "808"
+  ],
+  "bpm": 150,
+  "shape": "groove",
+  "description": "Premium future bass (groove); suits bold, youthful launches with big reveals."
+ },
+ {
+  "id": "future-bass-playful-drop",
+  "genre": "future bass",
+  "moods": [
+   "playful",
+   "fun"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "supersaw chords",
+   "vocal-free chops",
+   "big snares",
+   "808"
+  ],
+  "bpm": 140,
+  "shape": "drop",
+  "description": "Playful future bass (drop); suits bold, youthful launches with big reveals."
+ },
+ {
+  "id": "future-bass-playful-groove",
+  "genre": "future bass",
+  "moods": [
+   "playful",
+   "fun"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "supersaw chords",
+   "vocal-free chops",
+   "big snares",
+   "808"
+  ],
+  "bpm": 150,
+  "shape": "groove",
+  "description": "Playful future bass (groove); suits bold, youthful launches with big reveals."
+ },
+ {
+  "id": "light-house-confident-drop",
+  "genre": "light deep house",
+  "moods": [
+   "confident",
+   "driving"
+  ],
+  "energy": "high",
+  "instruments": [
+   "four-on-the-floor kick",
+   "warm keys",
+   "shakers",
+   "round bass"
+  ],
+  "bpm": 118,
+  "shape": "drop",
+  "description": "Confident light deep house (drop); suits upbeat business SaaS, feel-good product tours."
+ },
+ {
+  "id": "light-house-confident-groove",
+  "genre": "light deep house",
+  "moods": [
+   "confident",
+   "driving"
+  ],
+  "energy": "high",
+  "instruments": [
+   "four-on-the-floor kick",
+   "warm keys",
+   "shakers",
+   "round bass"
+  ],
+  "bpm": 124,
+  "shape": "groove",
+  "description": "Confident light deep house (groove); suits upbeat business SaaS, feel-good product tours."
+ },
+ {
+  "id": "light-house-optimistic-drop",
+  "genre": "light deep house",
+  "moods": [
+   "optimistic",
+   "bright"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "four-on-the-floor kick",
+   "warm keys",
+   "shakers",
+   "round bass"
+  ],
+  "bpm": 118,
+  "shape": "drop",
+  "description": "Optimistic light deep house (drop); suits upbeat business SaaS, feel-good product tours."
+ },
+ {
+  "id": "light-house-optimistic-groove",
+  "genre": "light deep house",
+  "moods": [
+   "optimistic",
+   "bright"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "four-on-the-floor kick",
+   "warm keys",
+   "shakers",
+   "round bass"
+  ],
+  "bpm": 124,
+  "shape": "groove",
+  "description": "Optimistic light deep house (groove); suits upbeat business SaaS, feel-good product tours."
+ },
+ {
+  "id": "light-house-energetic-drop",
+  "genre": "light deep house",
+  "moods": [
+   "energetic",
+   "exciting"
+  ],
+  "energy": "high",
+  "instruments": [
+   "four-on-the-floor kick",
+   "warm keys",
+   "shakers",
+   "round bass"
+  ],
+  "bpm": 118,
+  "shape": "drop",
+  "description": "Energetic light deep house (drop); suits upbeat business SaaS, feel-good product tours."
+ },
+ {
+  "id": "light-house-energetic-groove",
+  "genre": "light deep house",
+  "moods": [
+   "energetic",
+   "exciting"
+  ],
+  "energy": "high",
+  "instruments": [
+   "four-on-the-floor kick",
+   "warm keys",
+   "shakers",
+   "round bass"
+  ],
+  "bpm": 124,
+  "shape": "groove",
+  "description": "Energetic light deep house (groove); suits upbeat business SaaS, feel-good product tours."
+ },
+ {
+  "id": "light-house-focused-drop",
+  "genre": "light deep house",
+  "moods": [
+   "focused",
+   "calm"
+  ],
+  "energy": "low",
+  "instruments": [
+   "four-on-the-floor kick",
+   "warm keys",
+   "shakers",
+   "round bass"
+  ],
+  "bpm": 118,
+  "shape": "drop",
+  "description": "Focused light deep house (drop); suits upbeat business SaaS, feel-good product tours."
+ },
+ {
+  "id": "light-house-focused-groove",
+  "genre": "light deep house",
+  "moods": [
+   "focused",
+   "calm"
+  ],
+  "energy": "low",
+  "instruments": [
+   "four-on-the-floor kick",
+   "warm keys",
+   "shakers",
+   "round bass"
+  ],
+  "bpm": 124,
+  "shape": "groove",
+  "description": "Focused light deep house (groove); suits upbeat business SaaS, feel-good product tours."
+ },
+ {
+  "id": "light-house-premium-drop",
+  "genre": "light deep house",
+  "moods": [
+   "premium",
+   "elegant"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "four-on-the-floor kick",
+   "warm keys",
+   "shakers",
+   "round bass"
+  ],
+  "bpm": 118,
+  "shape": "drop",
+  "description": "Premium light deep house (drop); suits upbeat business SaaS, feel-good product tours."
+ },
+ {
+  "id": "light-house-premium-groove",
+  "genre": "light deep house",
+  "moods": [
+   "premium",
+   "elegant"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "four-on-the-floor kick",
+   "warm keys",
+   "shakers",
+   "round bass"
+  ],
+  "bpm": 124,
+  "shape": "groove",
+  "description": "Premium light deep house (groove); suits upbeat business SaaS, feel-good product tours."
+ },
+ {
+  "id": "light-house-playful-drop",
+  "genre": "light deep house",
+  "moods": [
+   "playful",
+   "fun"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "four-on-the-floor kick",
+   "warm keys",
+   "shakers",
+   "round bass"
+  ],
+  "bpm": 118,
+  "shape": "drop",
+  "description": "Playful light deep house (drop); suits upbeat business SaaS, feel-good product tours."
+ },
+ {
+  "id": "light-house-playful-groove",
+  "genre": "light deep house",
+  "moods": [
+   "playful",
+   "fun"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "four-on-the-floor kick",
+   "warm keys",
+   "shakers",
+   "round bass"
+  ],
+  "bpm": 124,
+  "shape": "groove",
+  "description": "Playful light deep house (groove); suits upbeat business SaaS, feel-good product tours."
+ },
+ {
+  "id": "corporate-pop-confident-drop",
+  "genre": "uplifting corporate pop",
+  "moods": [
+   "confident",
+   "driving"
+  ],
+  "energy": "high",
+  "instruments": [
+   "bright piano",
+   "claps",
+   "acoustic guitar strums",
+   "light synth pads"
+  ],
+  "bpm": 110,
+  "shape": "drop",
+  "description": "Confident uplifting corporate pop (drop); suits friendly business tools, onboarding and explainer films."
+ },
+ {
+  "id": "corporate-pop-confident-groove",
+  "genre": "uplifting corporate pop",
+  "moods": [
+   "confident",
+   "driving"
+  ],
+  "energy": "high",
+  "instruments": [
+   "bright piano",
+   "claps",
+   "acoustic guitar strums",
+   "light synth pads"
+  ],
+  "bpm": 122,
+  "shape": "groove",
+  "description": "Confident uplifting corporate pop (groove); suits friendly business tools, onboarding and explainer films."
+ },
+ {
+  "id": "corporate-pop-optimistic-drop",
+  "genre": "uplifting corporate pop",
+  "moods": [
+   "optimistic",
+   "bright"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "bright piano",
+   "claps",
+   "acoustic guitar strums",
+   "light synth pads"
+  ],
+  "bpm": 110,
+  "shape": "drop",
+  "description": "Optimistic uplifting corporate pop (drop); suits friendly business tools, onboarding and explainer films."
+ },
+ {
+  "id": "corporate-pop-optimistic-groove",
+  "genre": "uplifting corporate pop",
+  "moods": [
+   "optimistic",
+   "bright"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "bright piano",
+   "claps",
+   "acoustic guitar strums",
+   "light synth pads"
+  ],
+  "bpm": 122,
+  "shape": "groove",
+  "description": "Optimistic uplifting corporate pop (groove); suits friendly business tools, onboarding and explainer films."
+ },
+ {
+  "id": "corporate-pop-energetic-drop",
+  "genre": "uplifting corporate pop",
+  "moods": [
+   "energetic",
+   "exciting"
+  ],
+  "energy": "high",
+  "instruments": [
+   "bright piano",
+   "claps",
+   "acoustic guitar strums",
+   "light synth pads"
+  ],
+  "bpm": 110,
+  "shape": "drop",
+  "description": "Energetic uplifting corporate pop (drop); suits friendly business tools, onboarding and explainer films."
+ },
+ {
+  "id": "corporate-pop-energetic-groove",
+  "genre": "uplifting corporate pop",
+  "moods": [
+   "energetic",
+   "exciting"
+  ],
+  "energy": "high",
+  "instruments": [
+   "bright piano",
+   "claps",
+   "acoustic guitar strums",
+   "light synth pads"
+  ],
+  "bpm": 122,
+  "shape": "groove",
+  "description": "Energetic uplifting corporate pop (groove); suits friendly business tools, onboarding and explainer films."
+ },
+ {
+  "id": "corporate-pop-focused-drop",
+  "genre": "uplifting corporate pop",
+  "moods": [
+   "focused",
+   "calm"
+  ],
+  "energy": "low",
+  "instruments": [
+   "bright piano",
+   "claps",
+   "acoustic guitar strums",
+   "light synth pads"
+  ],
+  "bpm": 110,
+  "shape": "drop",
+  "description": "Focused uplifting corporate pop (drop); suits friendly business tools, onboarding and explainer films."
+ },
+ {
+  "id": "corporate-pop-focused-groove",
+  "genre": "uplifting corporate pop",
+  "moods": [
+   "focused",
+   "calm"
+  ],
+  "energy": "low",
+  "instruments": [
+   "bright piano",
+   "claps",
+   "acoustic guitar strums",
+   "light synth pads"
+  ],
+  "bpm": 122,
+  "shape": "groove",
+  "description": "Focused uplifting corporate pop (groove); suits friendly business tools, onboarding and explainer films."
+ },
+ {
+  "id": "corporate-pop-premium-drop",
+  "genre": "uplifting corporate pop",
+  "moods": [
+   "premium",
+   "elegant"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "bright piano",
+   "claps",
+   "acoustic guitar strums",
+   "light synth pads"
+  ],
+  "bpm": 110,
+  "shape": "drop",
+  "description": "Premium uplifting corporate pop (drop); suits friendly business tools, onboarding and explainer films."
+ },
+ {
+  "id": "corporate-pop-premium-groove",
+  "genre": "uplifting corporate pop",
+  "moods": [
+   "premium",
+   "elegant"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "bright piano",
+   "claps",
+   "acoustic guitar strums",
+   "light synth pads"
+  ],
+  "bpm": 122,
+  "shape": "groove",
+  "description": "Premium uplifting corporate pop (groove); suits friendly business tools, onboarding and explainer films."
+ },
+ {
+  "id": "corporate-pop-playful-drop",
+  "genre": "uplifting corporate pop",
+  "moods": [
+   "playful",
+   "fun"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "bright piano",
+   "claps",
+   "acoustic guitar strums",
+   "light synth pads"
+  ],
+  "bpm": 110,
+  "shape": "drop",
+  "description": "Playful uplifting corporate pop (drop); suits friendly business tools, onboarding and explainer films."
+ },
+ {
+  "id": "corporate-pop-playful-groove",
+  "genre": "uplifting corporate pop",
+  "moods": [
+   "playful",
+   "fun"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "bright piano",
+   "claps",
+   "acoustic guitar strums",
+   "light synth pads"
+  ],
+  "bpm": 122,
+  "shape": "groove",
+  "description": "Playful uplifting corporate pop (groove); suits friendly business tools, onboarding and explainer films."
+ },
+ {
+  "id": "minimal-tech-confident-drop",
+  "genre": "minimal tech",
+  "moods": [
+   "confident",
+   "driving"
+  ],
+  "energy": "high",
+  "instruments": [
+   "clicky percussion",
+   "pulsing bass",
+   "glassy synth stabs"
+  ],
+  "bpm": 120,
+  "shape": "drop",
+  "description": "Confident minimal tech (drop); suits developer tools, infrastructure, precise and modern."
+ },
+ {
+  "id": "minimal-tech-confident-groove",
+  "genre": "minimal tech",
+  "moods": [
+   "confident",
+   "driving"
+  ],
+  "energy": "high",
+  "instruments": [
+   "clicky percussion",
+   "pulsing bass",
+   "glassy synth stabs"
+  ],
+  "bpm": 126,
+  "shape": "groove",
+  "description": "Confident minimal tech (groove); suits developer tools, infrastructure, precise and modern."
+ },
+ {
+  "id": "minimal-tech-optimistic-drop",
+  "genre": "minimal tech",
+  "moods": [
+   "optimistic",
+   "bright"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "clicky percussion",
+   "pulsing bass",
+   "glassy synth stabs"
+  ],
+  "bpm": 120,
+  "shape": "drop",
+  "description": "Optimistic minimal tech (drop); suits developer tools, infrastructure, precise and modern."
+ },
+ {
+  "id": "minimal-tech-optimistic-groove",
+  "genre": "minimal tech",
+  "moods": [
+   "optimistic",
+   "bright"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "clicky percussion",
+   "pulsing bass",
+   "glassy synth stabs"
+  ],
+  "bpm": 126,
+  "shape": "groove",
+  "description": "Optimistic minimal tech (groove); suits developer tools, infrastructure, precise and modern."
+ },
+ {
+  "id": "minimal-tech-energetic-drop",
+  "genre": "minimal tech",
+  "moods": [
+   "energetic",
+   "exciting"
+  ],
+  "energy": "high",
+  "instruments": [
+   "clicky percussion",
+   "pulsing bass",
+   "glassy synth stabs"
+  ],
+  "bpm": 120,
+  "shape": "drop",
+  "description": "Energetic minimal tech (drop); suits developer tools, infrastructure, precise and modern."
+ },
+ {
+  "id": "minimal-tech-energetic-groove",
+  "genre": "minimal tech",
+  "moods": [
+   "energetic",
+   "exciting"
+  ],
+  "energy": "high",
+  "instruments": [
+   "clicky percussion",
+   "pulsing bass",
+   "glassy synth stabs"
+  ],
+  "bpm": 126,
+  "shape": "groove",
+  "description": "Energetic minimal tech (groove); suits developer tools, infrastructure, precise and modern."
+ },
+ {
+  "id": "minimal-tech-focused-drop",
+  "genre": "minimal tech",
+  "moods": [
+   "focused",
+   "calm"
+  ],
+  "energy": "low",
+  "instruments": [
+   "clicky percussion",
+   "pulsing bass",
+   "glassy synth stabs"
+  ],
+  "bpm": 120,
+  "shape": "drop",
+  "description": "Focused minimal tech (drop); suits developer tools, infrastructure, precise and modern."
+ },
+ {
+  "id": "minimal-tech-focused-groove",
+  "genre": "minimal tech",
+  "moods": [
+   "focused",
+   "calm"
+  ],
+  "energy": "low",
+  "instruments": [
+   "clicky percussion",
+   "pulsing bass",
+   "glassy synth stabs"
+  ],
+  "bpm": 126,
+  "shape": "groove",
+  "description": "Focused minimal tech (groove); suits developer tools, infrastructure, precise and modern."
+ },
+ {
+  "id": "minimal-tech-premium-drop",
+  "genre": "minimal tech",
+  "moods": [
+   "premium",
+   "elegant"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "clicky percussion",
+   "pulsing bass",
+   "glassy synth stabs"
+  ],
+  "bpm": 120,
+  "shape": "drop",
+  "description": "Premium minimal tech (drop); suits developer tools, infrastructure, precise and modern."
+ },
+ {
+  "id": "minimal-tech-premium-groove",
+  "genre": "minimal tech",
+  "moods": [
+   "premium",
+   "elegant"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "clicky percussion",
+   "pulsing bass",
+   "glassy synth stabs"
+  ],
+  "bpm": 126,
+  "shape": "groove",
+  "description": "Premium minimal tech (groove); suits developer tools, infrastructure, precise and modern."
+ },
+ {
+  "id": "minimal-tech-playful-drop",
+  "genre": "minimal tech",
+  "moods": [
+   "playful",
+   "fun"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "clicky percussion",
+   "pulsing bass",
+   "glassy synth stabs"
+  ],
+  "bpm": 120,
+  "shape": "drop",
+  "description": "Playful minimal tech (drop); suits developer tools, infrastructure, precise and modern."
+ },
+ {
+  "id": "minimal-tech-playful-groove",
+  "genre": "minimal tech",
+  "moods": [
+   "playful",
+   "fun"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "clicky percussion",
+   "pulsing bass",
+   "glassy synth stabs"
+  ],
+  "bpm": 126,
+  "shape": "groove",
+  "description": "Playful minimal tech (groove); suits developer tools, infrastructure, precise and modern."
+ },
+ {
+  "id": "lofi-confident-drop",
+  "genre": "lo-fi hip hop",
+  "moods": [
+   "confident",
+   "driving"
+  ],
+  "energy": "high",
+  "instruments": [
+   "dusty drums",
+   "rhodes",
+   "vinyl texture",
+   "mellow bass"
+  ],
+  "bpm": 80,
+  "shape": "drop",
+  "description": "Confident lo-fi hip hop (drop); suits calm walkthroughs, productivity and developer features."
+ },
+ {
+  "id": "lofi-confident-groove",
+  "genre": "lo-fi hip hop",
+  "moods": [
+   "confident",
+   "driving"
+  ],
+  "energy": "high",
+  "instruments": [
+   "dusty drums",
+   "rhodes",
+   "vinyl texture",
+   "mellow bass"
+  ],
+  "bpm": 92,
+  "shape": "groove",
+  "description": "Confident lo-fi hip hop (groove); suits calm walkthroughs, productivity and developer features."
+ },
+ {
+  "id": "lofi-optimistic-drop",
+  "genre": "lo-fi hip hop",
+  "moods": [
+   "optimistic",
+   "bright"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "dusty drums",
+   "rhodes",
+   "vinyl texture",
+   "mellow bass"
+  ],
+  "bpm": 80,
+  "shape": "drop",
+  "description": "Optimistic lo-fi hip hop (drop); suits calm walkthroughs, productivity and developer features."
+ },
+ {
+  "id": "lofi-optimistic-groove",
+  "genre": "lo-fi hip hop",
+  "moods": [
+   "optimistic",
+   "bright"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "dusty drums",
+   "rhodes",
+   "vinyl texture",
+   "mellow bass"
+  ],
+  "bpm": 92,
+  "shape": "groove",
+  "description": "Optimistic lo-fi hip hop (groove); suits calm walkthroughs, productivity and developer features."
+ },
+ {
+  "id": "lofi-energetic-drop",
+  "genre": "lo-fi hip hop",
+  "moods": [
+   "energetic",
+   "exciting"
+  ],
+  "energy": "high",
+  "instruments": [
+   "dusty drums",
+   "rhodes",
+   "vinyl texture",
+   "mellow bass"
+  ],
+  "bpm": 80,
+  "shape": "drop",
+  "description": "Energetic lo-fi hip hop (drop); suits calm walkthroughs, productivity and developer features."
+ },
+ {
+  "id": "lofi-energetic-groove",
+  "genre": "lo-fi hip hop",
+  "moods": [
+   "energetic",
+   "exciting"
+  ],
+  "energy": "high",
+  "instruments": [
+   "dusty drums",
+   "rhodes",
+   "vinyl texture",
+   "mellow bass"
+  ],
+  "bpm": 92,
+  "shape": "groove",
+  "description": "Energetic lo-fi hip hop (groove); suits calm walkthroughs, productivity and developer features."
+ },
+ {
+  "id": "lofi-focused-drop",
+  "genre": "lo-fi hip hop",
+  "moods": [
+   "focused",
+   "calm"
+  ],
+  "energy": "low",
+  "instruments": [
+   "dusty drums",
+   "rhodes",
+   "vinyl texture",
+   "mellow bass"
+  ],
+  "bpm": 80,
+  "shape": "drop",
+  "description": "Focused lo-fi hip hop (drop); suits calm walkthroughs, productivity and developer features."
+ },
+ {
+  "id": "lofi-focused-groove",
+  "genre": "lo-fi hip hop",
+  "moods": [
+   "focused",
+   "calm"
+  ],
+  "energy": "low",
+  "instruments": [
+   "dusty drums",
+   "rhodes",
+   "vinyl texture",
+   "mellow bass"
+  ],
+  "bpm": 92,
+  "shape": "groove",
+  "description": "Focused lo-fi hip hop (groove); suits calm walkthroughs, productivity and developer features."
+ },
+ {
+  "id": "lofi-premium-drop",
+  "genre": "lo-fi hip hop",
+  "moods": [
+   "premium",
+   "elegant"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "dusty drums",
+   "rhodes",
+   "vinyl texture",
+   "mellow bass"
+  ],
+  "bpm": 80,
+  "shape": "drop",
+  "description": "Premium lo-fi hip hop (drop); suits calm walkthroughs, productivity and developer features."
+ },
+ {
+  "id": "lofi-premium-groove",
+  "genre": "lo-fi hip hop",
+  "moods": [
+   "premium",
+   "elegant"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "dusty drums",
+   "rhodes",
+   "vinyl texture",
+   "mellow bass"
+  ],
+  "bpm": 92,
+  "shape": "groove",
+  "description": "Premium lo-fi hip hop (groove); suits calm walkthroughs, productivity and developer features."
+ },
+ {
+  "id": "lofi-playful-drop",
+  "genre": "lo-fi hip hop",
+  "moods": [
+   "playful",
+   "fun"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "dusty drums",
+   "rhodes",
+   "vinyl texture",
+   "mellow bass"
+  ],
+  "bpm": 80,
+  "shape": "drop",
+  "description": "Playful lo-fi hip hop (drop); suits calm walkthroughs, productivity and developer features."
+ },
+ {
+  "id": "lofi-playful-groove",
+  "genre": "lo-fi hip hop",
+  "moods": [
+   "playful",
+   "fun"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "dusty drums",
+   "rhodes",
+   "vinyl texture",
+   "mellow bass"
+  ],
+  "bpm": 92,
+  "shape": "groove",
+  "description": "Playful lo-fi hip hop (groove); suits calm walkthroughs, productivity and developer features."
+ },
+ {
+  "id": "cinematic-pulse-confident-drop",
+  "genre": "cinematic pulse",
+  "moods": [
+   "confident",
+   "driving"
+  ],
+  "energy": "high",
+  "instruments": [
+   "pulsing synth ostinato",
+   "low strings",
+   "big hits",
+   "risers"
+  ],
+  "bpm": 96,
+  "shape": "drop",
+  "description": "Confident cinematic pulse (drop); suits security, finance and enterprise announcements."
+ },
+ {
+  "id": "cinematic-pulse-confident-groove",
+  "genre": "cinematic pulse",
+  "moods": [
+   "confident",
+   "driving"
+  ],
+  "energy": "high",
+  "instruments": [
+   "pulsing synth ostinato",
+   "low strings",
+   "big hits",
+   "risers"
+  ],
+  "bpm": 110,
+  "shape": "groove",
+  "description": "Confident cinematic pulse (groove); suits security, finance and enterprise announcements."
+ },
+ {
+  "id": "cinematic-pulse-optimistic-drop",
+  "genre": "cinematic pulse",
+  "moods": [
+   "optimistic",
+   "bright"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "pulsing synth ostinato",
+   "low strings",
+   "big hits",
+   "risers"
+  ],
+  "bpm": 96,
+  "shape": "drop",
+  "description": "Optimistic cinematic pulse (drop); suits security, finance and enterprise announcements."
+ },
+ {
+  "id": "cinematic-pulse-optimistic-groove",
+  "genre": "cinematic pulse",
+  "moods": [
+   "optimistic",
+   "bright"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "pulsing synth ostinato",
+   "low strings",
+   "big hits",
+   "risers"
+  ],
+  "bpm": 110,
+  "shape": "groove",
+  "description": "Optimistic cinematic pulse (groove); suits security, finance and enterprise announcements."
+ },
+ {
+  "id": "cinematic-pulse-energetic-drop",
+  "genre": "cinematic pulse",
+  "moods": [
+   "energetic",
+   "exciting"
+  ],
+  "energy": "high",
+  "instruments": [
+   "pulsing synth ostinato",
+   "low strings",
+   "big hits",
+   "risers"
+  ],
+  "bpm": 96,
+  "shape": "drop",
+  "description": "Energetic cinematic pulse (drop); suits security, finance and enterprise announcements."
+ },
+ {
+  "id": "cinematic-pulse-energetic-groove",
+  "genre": "cinematic pulse",
+  "moods": [
+   "energetic",
+   "exciting"
+  ],
+  "energy": "high",
+  "instruments": [
+   "pulsing synth ostinato",
+   "low strings",
+   "big hits",
+   "risers"
+  ],
+  "bpm": 110,
+  "shape": "groove",
+  "description": "Energetic cinematic pulse (groove); suits security, finance and enterprise announcements."
+ },
+ {
+  "id": "cinematic-pulse-focused-drop",
+  "genre": "cinematic pulse",
+  "moods": [
+   "focused",
+   "calm"
+  ],
+  "energy": "low",
+  "instruments": [
+   "pulsing synth ostinato",
+   "low strings",
+   "big hits",
+   "risers"
+  ],
+  "bpm": 96,
+  "shape": "drop",
+  "description": "Focused cinematic pulse (drop); suits security, finance and enterprise announcements."
+ },
+ {
+  "id": "cinematic-pulse-focused-groove",
+  "genre": "cinematic pulse",
+  "moods": [
+   "focused",
+   "calm"
+  ],
+  "energy": "low",
+  "instruments": [
+   "pulsing synth ostinato",
+   "low strings",
+   "big hits",
+   "risers"
+  ],
+  "bpm": 110,
+  "shape": "groove",
+  "description": "Focused cinematic pulse (groove); suits security, finance and enterprise announcements."
+ },
+ {
+  "id": "cinematic-pulse-premium-drop",
+  "genre": "cinematic pulse",
+  "moods": [
+   "premium",
+   "elegant"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "pulsing synth ostinato",
+   "low strings",
+   "big hits",
+   "risers"
+  ],
+  "bpm": 96,
+  "shape": "drop",
+  "description": "Premium cinematic pulse (drop); suits security, finance and enterprise announcements."
+ },
+ {
+  "id": "cinematic-pulse-premium-groove",
+  "genre": "cinematic pulse",
+  "moods": [
+   "premium",
+   "elegant"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "pulsing synth ostinato",
+   "low strings",
+   "big hits",
+   "risers"
+  ],
+  "bpm": 110,
+  "shape": "groove",
+  "description": "Premium cinematic pulse (groove); suits security, finance and enterprise announcements."
+ },
+ {
+  "id": "cinematic-pulse-playful-drop",
+  "genre": "cinematic pulse",
+  "moods": [
+   "playful",
+   "fun"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "pulsing synth ostinato",
+   "low strings",
+   "big hits",
+   "risers"
+  ],
+  "bpm": 96,
+  "shape": "drop",
+  "description": "Playful cinematic pulse (drop); suits security, finance and enterprise announcements."
+ },
+ {
+  "id": "cinematic-pulse-playful-groove",
+  "genre": "cinematic pulse",
+  "moods": [
+   "playful",
+   "fun"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "pulsing synth ostinato",
+   "low strings",
+   "big hits",
+   "risers"
+  ],
+  "bpm": 110,
+  "shape": "groove",
+  "description": "Playful cinematic pulse (groove); suits security, finance and enterprise announcements."
+ },
+ {
+  "id": "synthwave-confident-drop",
+  "genre": "synthwave",
+  "moods": [
+   "confident",
+   "driving"
+  ],
+  "energy": "high",
+  "instruments": [
+   "retro analog leads",
+   "gated drums",
+   "arpeggiated bass"
+  ],
+  "bpm": 100,
+  "shape": "drop",
+  "description": "Confident synthwave (drop); suits playful or nostalgic launches, creative tools."
+ },
+ {
+  "id": "synthwave-confident-groove",
+  "genre": "synthwave",
+  "moods": [
+   "confident",
+   "driving"
+  ],
+  "energy": "high",
+  "instruments": [
+   "retro analog leads",
+   "gated drums",
+   "arpeggiated bass"
+  ],
+  "bpm": 112,
+  "shape": "groove",
+  "description": "Confident synthwave (groove); suits playful or nostalgic launches, creative tools."
+ },
+ {
+  "id": "synthwave-optimistic-drop",
+  "genre": "synthwave",
+  "moods": [
+   "optimistic",
+   "bright"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "retro analog leads",
+   "gated drums",
+   "arpeggiated bass"
+  ],
+  "bpm": 100,
+  "shape": "drop",
+  "description": "Optimistic synthwave (drop); suits playful or nostalgic launches, creative tools."
+ },
+ {
+  "id": "synthwave-optimistic-groove",
+  "genre": "synthwave",
+  "moods": [
+   "optimistic",
+   "bright"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "retro analog leads",
+   "gated drums",
+   "arpeggiated bass"
+  ],
+  "bpm": 112,
+  "shape": "groove",
+  "description": "Optimistic synthwave (groove); suits playful or nostalgic launches, creative tools."
+ },
+ {
+  "id": "synthwave-energetic-drop",
+  "genre": "synthwave",
+  "moods": [
+   "energetic",
+   "exciting"
+  ],
+  "energy": "high",
+  "instruments": [
+   "retro analog leads",
+   "gated drums",
+   "arpeggiated bass"
+  ],
+  "bpm": 100,
+  "shape": "drop",
+  "description": "Energetic synthwave (drop); suits playful or nostalgic launches, creative tools."
+ },
+ {
+  "id": "synthwave-energetic-groove",
+  "genre": "synthwave",
+  "moods": [
+   "energetic",
+   "exciting"
+  ],
+  "energy": "high",
+  "instruments": [
+   "retro analog leads",
+   "gated drums",
+   "arpeggiated bass"
+  ],
+  "bpm": 112,
+  "shape": "groove",
+  "description": "Energetic synthwave (groove); suits playful or nostalgic launches, creative tools."
+ },
+ {
+  "id": "synthwave-focused-drop",
+  "genre": "synthwave",
+  "moods": [
+   "focused",
+   "calm"
+  ],
+  "energy": "low",
+  "instruments": [
+   "retro analog leads",
+   "gated drums",
+   "arpeggiated bass"
+  ],
+  "bpm": 100,
+  "shape": "drop",
+  "description": "Focused synthwave (drop); suits playful or nostalgic launches, creative tools."
+ },
+ {
+  "id": "synthwave-focused-groove",
+  "genre": "synthwave",
+  "moods": [
+   "focused",
+   "calm"
+  ],
+  "energy": "low",
+  "instruments": [
+   "retro analog leads",
+   "gated drums",
+   "arpeggiated bass"
+  ],
+  "bpm": 112,
+  "shape": "groove",
+  "description": "Focused synthwave (groove); suits playful or nostalgic launches, creative tools."
+ },
+ {
+  "id": "synthwave-premium-drop",
+  "genre": "synthwave",
+  "moods": [
+   "premium",
+   "elegant"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "retro analog leads",
+   "gated drums",
+   "arpeggiated bass"
+  ],
+  "bpm": 100,
+  "shape": "drop",
+  "description": "Premium synthwave (drop); suits playful or nostalgic launches, creative tools."
+ },
+ {
+  "id": "synthwave-premium-groove",
+  "genre": "synthwave",
+  "moods": [
+   "premium",
+   "elegant"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "retro analog leads",
+   "gated drums",
+   "arpeggiated bass"
+  ],
+  "bpm": 112,
+  "shape": "groove",
+  "description": "Premium synthwave (groove); suits playful or nostalgic launches, creative tools."
+ },
+ {
+  "id": "synthwave-playful-drop",
+  "genre": "synthwave",
+  "moods": [
+   "playful",
+   "fun"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "retro analog leads",
+   "gated drums",
+   "arpeggiated bass"
+  ],
+  "bpm": 100,
+  "shape": "drop",
+  "description": "Playful synthwave (drop); suits playful or nostalgic launches, creative tools."
+ },
+ {
+  "id": "synthwave-playful-groove",
+  "genre": "synthwave",
+  "moods": [
+   "playful",
+   "fun"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "retro analog leads",
+   "gated drums",
+   "arpeggiated bass"
+  ],
+  "bpm": 112,
+  "shape": "groove",
+  "description": "Playful synthwave (groove); suits playful or nostalgic launches, creative tools."
+ },
+ {
+  "id": "indie-electronic-confident-drop",
+  "genre": "indie electronic",
+  "moods": [
+   "confident",
+   "driving"
+  ],
+  "energy": "high",
+  "instruments": [
+   "glitchy percussion",
+   "warm guitars",
+   "airy synths"
+  ],
+  "bpm": 104,
+  "shape": "drop",
+  "description": "Confident indie electronic (drop); suits human, crafted products; design and collaboration features."
+ },
+ {
+  "id": "indie-electronic-confident-groove",
+  "genre": "indie electronic",
+  "moods": [
+   "confident",
+   "driving"
+  ],
+  "energy": "high",
+  "instruments": [
+   "glitchy percussion",
+   "warm guitars",
+   "airy synths"
+  ],
+  "bpm": 116,
+  "shape": "groove",
+  "description": "Confident indie electronic (groove); suits human, crafted products; design and collaboration features."
+ },
+ {
+  "id": "indie-electronic-optimistic-drop",
+  "genre": "indie electronic",
+  "moods": [
+   "optimistic",
+   "bright"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "glitchy percussion",
+   "warm guitars",
+   "airy synths"
+  ],
+  "bpm": 104,
+  "shape": "drop",
+  "description": "Optimistic indie electronic (drop); suits human, crafted products; design and collaboration features."
+ },
+ {
+  "id": "indie-electronic-optimistic-groove",
+  "genre": "indie electronic",
+  "moods": [
+   "optimistic",
+   "bright"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "glitchy percussion",
+   "warm guitars",
+   "airy synths"
+  ],
+  "bpm": 116,
+  "shape": "groove",
+  "description": "Optimistic indie electronic (groove); suits human, crafted products; design and collaboration features."
+ },
+ {
+  "id": "indie-electronic-energetic-drop",
+  "genre": "indie electronic",
+  "moods": [
+   "energetic",
+   "exciting"
+  ],
+  "energy": "high",
+  "instruments": [
+   "glitchy percussion",
+   "warm guitars",
+   "airy synths"
+  ],
+  "bpm": 104,
+  "shape": "drop",
+  "description": "Energetic indie electronic (drop); suits human, crafted products; design and collaboration features."
+ },
+ {
+  "id": "indie-electronic-energetic-groove",
+  "genre": "indie electronic",
+  "moods": [
+   "energetic",
+   "exciting"
+  ],
+  "energy": "high",
+  "instruments": [
+   "glitchy percussion",
+   "warm guitars",
+   "airy synths"
+  ],
+  "bpm": 116,
+  "shape": "groove",
+  "description": "Energetic indie electronic (groove); suits human, crafted products; design and collaboration features."
+ },
+ {
+  "id": "indie-electronic-focused-drop",
+  "genre": "indie electronic",
+  "moods": [
+   "focused",
+   "calm"
+  ],
+  "energy": "low",
+  "instruments": [
+   "glitchy percussion",
+   "warm guitars",
+   "airy synths"
+  ],
+  "bpm": 104,
+  "shape": "drop",
+  "description": "Focused indie electronic (drop); suits human, crafted products; design and collaboration features."
+ },
+ {
+  "id": "indie-electronic-focused-groove",
+  "genre": "indie electronic",
+  "moods": [
+   "focused",
+   "calm"
+  ],
+  "energy": "low",
+  "instruments": [
+   "glitchy percussion",
+   "warm guitars",
+   "airy synths"
+  ],
+  "bpm": 116,
+  "shape": "groove",
+  "description": "Focused indie electronic (groove); suits human, crafted products; design and collaboration features."
+ },
+ {
+  "id": "indie-electronic-premium-drop",
+  "genre": "indie electronic",
+  "moods": [
+   "premium",
+   "elegant"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "glitchy percussion",
+   "warm guitars",
+   "airy synths"
+  ],
+  "bpm": 104,
+  "shape": "drop",
+  "description": "Premium indie electronic (drop); suits human, crafted products; design and collaboration features."
+ },
+ {
+  "id": "indie-electronic-premium-groove",
+  "genre": "indie electronic",
+  "moods": [
+   "premium",
+   "elegant"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "glitchy percussion",
+   "warm guitars",
+   "airy synths"
+  ],
+  "bpm": 116,
+  "shape": "groove",
+  "description": "Premium indie electronic (groove); suits human, crafted products; design and collaboration features."
+ },
+ {
+  "id": "indie-electronic-playful-drop",
+  "genre": "indie electronic",
+  "moods": [
+   "playful",
+   "fun"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "glitchy percussion",
+   "warm guitars",
+   "airy synths"
+  ],
+  "bpm": 104,
+  "shape": "drop",
+  "description": "Playful indie electronic (drop); suits human, crafted products; design and collaboration features."
+ },
+ {
+  "id": "indie-electronic-playful-groove",
+  "genre": "indie electronic",
+  "moods": [
+   "playful",
+   "fun"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "glitchy percussion",
+   "warm guitars",
+   "airy synths"
+  ],
+  "bpm": 116,
+  "shape": "groove",
+  "description": "Playful indie electronic (groove); suits human, crafted products; design and collaboration features."
+ },
+ {
+  "id": "ambient-tech-confident-drop",
+  "genre": "ambient electronic",
+  "moods": [
+   "confident",
+   "driving"
+  ],
+  "energy": "high",
+  "instruments": [
+   "evolving pads",
+   "soft pulses",
+   "granular textures"
+  ],
+  "bpm": 84,
+  "shape": "drop",
+  "description": "Confident ambient electronic (drop); suits premium, calm, thoughtful reveals and trust messages."
+ },
+ {
+  "id": "ambient-tech-confident-groove",
+  "genre": "ambient electronic",
+  "moods": [
+   "confident",
+   "driving"
+  ],
+  "energy": "high",
+  "instruments": [
+   "evolving pads",
+   "soft pulses",
+   "granular textures"
+  ],
+  "bpm": 96,
+  "shape": "groove",
+  "description": "Confident ambient electronic (groove); suits premium, calm, thoughtful reveals and trust messages."
+ },
+ {
+  "id": "ambient-tech-optimistic-drop",
+  "genre": "ambient electronic",
+  "moods": [
+   "optimistic",
+   "bright"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "evolving pads",
+   "soft pulses",
+   "granular textures"
+  ],
+  "bpm": 84,
+  "shape": "drop",
+  "description": "Optimistic ambient electronic (drop); suits premium, calm, thoughtful reveals and trust messages."
+ },
+ {
+  "id": "ambient-tech-optimistic-groove",
+  "genre": "ambient electronic",
+  "moods": [
+   "optimistic",
+   "bright"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "evolving pads",
+   "soft pulses",
+   "granular textures"
+  ],
+  "bpm": 96,
+  "shape": "groove",
+  "description": "Optimistic ambient electronic (groove); suits premium, calm, thoughtful reveals and trust messages."
+ },
+ {
+  "id": "ambient-tech-energetic-drop",
+  "genre": "ambient electronic",
+  "moods": [
+   "energetic",
+   "exciting"
+  ],
+  "energy": "high",
+  "instruments": [
+   "evolving pads",
+   "soft pulses",
+   "granular textures"
+  ],
+  "bpm": 84,
+  "shape": "drop",
+  "description": "Energetic ambient electronic (drop); suits premium, calm, thoughtful reveals and trust messages."
+ },
+ {
+  "id": "ambient-tech-energetic-groove",
+  "genre": "ambient electronic",
+  "moods": [
+   "energetic",
+   "exciting"
+  ],
+  "energy": "high",
+  "instruments": [
+   "evolving pads",
+   "soft pulses",
+   "granular textures"
+  ],
+  "bpm": 96,
+  "shape": "groove",
+  "description": "Energetic ambient electronic (groove); suits premium, calm, thoughtful reveals and trust messages."
+ },
+ {
+  "id": "ambient-tech-focused-drop",
+  "genre": "ambient electronic",
+  "moods": [
+   "focused",
+   "calm"
+  ],
+  "energy": "low",
+  "instruments": [
+   "evolving pads",
+   "soft pulses",
+   "granular textures"
+  ],
+  "bpm": 84,
+  "shape": "drop",
+  "description": "Focused ambient electronic (drop); suits premium, calm, thoughtful reveals and trust messages."
+ },
+ {
+  "id": "ambient-tech-focused-groove",
+  "genre": "ambient electronic",
+  "moods": [
+   "focused",
+   "calm"
+  ],
+  "energy": "low",
+  "instruments": [
+   "evolving pads",
+   "soft pulses",
+   "granular textures"
+  ],
+  "bpm": 96,
+  "shape": "groove",
+  "description": "Focused ambient electronic (groove); suits premium, calm, thoughtful reveals and trust messages."
+ },
+ {
+  "id": "ambient-tech-premium-drop",
+  "genre": "ambient electronic",
+  "moods": [
+   "premium",
+   "elegant"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "evolving pads",
+   "soft pulses",
+   "granular textures"
+  ],
+  "bpm": 84,
+  "shape": "drop",
+  "description": "Premium ambient electronic (drop); suits premium, calm, thoughtful reveals and trust messages."
+ },
+ {
+  "id": "ambient-tech-premium-groove",
+  "genre": "ambient electronic",
+  "moods": [
+   "premium",
+   "elegant"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "evolving pads",
+   "soft pulses",
+   "granular textures"
+  ],
+  "bpm": 96,
+  "shape": "groove",
+  "description": "Premium ambient electronic (groove); suits premium, calm, thoughtful reveals and trust messages."
+ },
+ {
+  "id": "ambient-tech-playful-drop",
+  "genre": "ambient electronic",
+  "moods": [
+   "playful",
+   "fun"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "evolving pads",
+   "soft pulses",
+   "granular textures"
+  ],
+  "bpm": 84,
+  "shape": "drop",
+  "description": "Playful ambient electronic (drop); suits premium, calm, thoughtful reveals and trust messages."
+ },
+ {
+  "id": "ambient-tech-playful-groove",
+  "genre": "ambient electronic",
+  "moods": [
+   "playful",
+   "fun"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "evolving pads",
+   "soft pulses",
+   "granular textures"
+  ],
+  "bpm": 96,
+  "shape": "groove",
+  "description": "Playful ambient electronic (groove); suits premium, calm, thoughtful reveals and trust messages."
+ },
+ {
+  "id": "nu-disco-confident-drop",
+  "genre": "nu-disco funk",
+  "moods": [
+   "confident",
+   "driving"
+  ],
+  "energy": "high",
+  "instruments": [
+   "funky bass guitar",
+   "disco strings",
+   "clean guitar chops",
+   "claps"
+  ],
+  "bpm": 112,
+  "shape": "drop",
+  "description": "Confident nu-disco funk (drop); suits fun consumer-facing and sales features."
+ },
+ {
+  "id": "nu-disco-confident-groove",
+  "genre": "nu-disco funk",
+  "moods": [
+   "confident",
+   "driving"
+  ],
+  "energy": "high",
+  "instruments": [
+   "funky bass guitar",
+   "disco strings",
+   "clean guitar chops",
+   "claps"
+  ],
+  "bpm": 120,
+  "shape": "groove",
+  "description": "Confident nu-disco funk (groove); suits fun consumer-facing and sales features."
+ },
+ {
+  "id": "nu-disco-optimistic-drop",
+  "genre": "nu-disco funk",
+  "moods": [
+   "optimistic",
+   "bright"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "funky bass guitar",
+   "disco strings",
+   "clean guitar chops",
+   "claps"
+  ],
+  "bpm": 112,
+  "shape": "drop",
+  "description": "Optimistic nu-disco funk (drop); suits fun consumer-facing and sales features."
+ },
+ {
+  "id": "nu-disco-optimistic-groove",
+  "genre": "nu-disco funk",
+  "moods": [
+   "optimistic",
+   "bright"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "funky bass guitar",
+   "disco strings",
+   "clean guitar chops",
+   "claps"
+  ],
+  "bpm": 120,
+  "shape": "groove",
+  "description": "Optimistic nu-disco funk (groove); suits fun consumer-facing and sales features."
+ },
+ {
+  "id": "nu-disco-energetic-drop",
+  "genre": "nu-disco funk",
+  "moods": [
+   "energetic",
+   "exciting"
+  ],
+  "energy": "high",
+  "instruments": [
+   "funky bass guitar",
+   "disco strings",
+   "clean guitar chops",
+   "claps"
+  ],
+  "bpm": 112,
+  "shape": "drop",
+  "description": "Energetic nu-disco funk (drop); suits fun consumer-facing and sales features."
+ },
+ {
+  "id": "nu-disco-energetic-groove",
+  "genre": "nu-disco funk",
+  "moods": [
+   "energetic",
+   "exciting"
+  ],
+  "energy": "high",
+  "instruments": [
+   "funky bass guitar",
+   "disco strings",
+   "clean guitar chops",
+   "claps"
+  ],
+  "bpm": 120,
+  "shape": "groove",
+  "description": "Energetic nu-disco funk (groove); suits fun consumer-facing and sales features."
+ },
+ {
+  "id": "nu-disco-focused-drop",
+  "genre": "nu-disco funk",
+  "moods": [
+   "focused",
+   "calm"
+  ],
+  "energy": "low",
+  "instruments": [
+   "funky bass guitar",
+   "disco strings",
+   "clean guitar chops",
+   "claps"
+  ],
+  "bpm": 112,
+  "shape": "drop",
+  "description": "Focused nu-disco funk (drop); suits fun consumer-facing and sales features."
+ },
+ {
+  "id": "nu-disco-focused-groove",
+  "genre": "nu-disco funk",
+  "moods": [
+   "focused",
+   "calm"
+  ],
+  "energy": "low",
+  "instruments": [
+   "funky bass guitar",
+   "disco strings",
+   "clean guitar chops",
+   "claps"
+  ],
+  "bpm": 120,
+  "shape": "groove",
+  "description": "Focused nu-disco funk (groove); suits fun consumer-facing and sales features."
+ },
+ {
+  "id": "nu-disco-premium-drop",
+  "genre": "nu-disco funk",
+  "moods": [
+   "premium",
+   "elegant"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "funky bass guitar",
+   "disco strings",
+   "clean guitar chops",
+   "claps"
+  ],
+  "bpm": 112,
+  "shape": "drop",
+  "description": "Premium nu-disco funk (drop); suits fun consumer-facing and sales features."
+ },
+ {
+  "id": "nu-disco-premium-groove",
+  "genre": "nu-disco funk",
+  "moods": [
+   "premium",
+   "elegant"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "funky bass guitar",
+   "disco strings",
+   "clean guitar chops",
+   "claps"
+  ],
+  "bpm": 120,
+  "shape": "groove",
+  "description": "Premium nu-disco funk (groove); suits fun consumer-facing and sales features."
+ },
+ {
+  "id": "nu-disco-playful-drop",
+  "genre": "nu-disco funk",
+  "moods": [
+   "playful",
+   "fun"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "funky bass guitar",
+   "disco strings",
+   "clean guitar chops",
+   "claps"
+  ],
+  "bpm": 112,
+  "shape": "drop",
+  "description": "Playful nu-disco funk (drop); suits fun consumer-facing and sales features."
+ },
+ {
+  "id": "nu-disco-playful-groove",
+  "genre": "nu-disco funk",
+  "moods": [
+   "playful",
+   "fun"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "funky bass guitar",
+   "disco strings",
+   "clean guitar chops",
+   "claps"
+  ],
+  "bpm": 120,
+  "shape": "groove",
+  "description": "Playful nu-disco funk (groove); suits fun consumer-facing and sales features."
+ },
+ {
+  "id": "hybrid-orchestral-confident-drop",
+  "genre": "hybrid orchestral",
+  "moods": [
+   "confident",
+   "driving"
+  ],
+  "energy": "high",
+  "instruments": [
+   "staccato strings",
+   "brass swells",
+   "electronic percussion"
+  ],
+  "bpm": 90,
+  "shape": "drop",
+  "description": "Confident hybrid orchestral (drop); suits major platform launches, keynotes."
+ },
+ {
+  "id": "hybrid-orchestral-confident-groove",
+  "genre": "hybrid orchestral",
+  "moods": [
+   "confident",
+   "driving"
+  ],
+  "energy": "high",
+  "instruments": [
+   "staccato strings",
+   "brass swells",
+   "electronic percussion"
+  ],
+  "bpm": 104,
+  "shape": "groove",
+  "description": "Confident hybrid orchestral (groove); suits major platform launches, keynotes."
+ },
+ {
+  "id": "hybrid-orchestral-optimistic-drop",
+  "genre": "hybrid orchestral",
+  "moods": [
+   "optimistic",
+   "bright"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "staccato strings",
+   "brass swells",
+   "electronic percussion"
+  ],
+  "bpm": 90,
+  "shape": "drop",
+  "description": "Optimistic hybrid orchestral (drop); suits major platform launches, keynotes."
+ },
+ {
+  "id": "hybrid-orchestral-optimistic-groove",
+  "genre": "hybrid orchestral",
+  "moods": [
+   "optimistic",
+   "bright"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "staccato strings",
+   "brass swells",
+   "electronic percussion"
+  ],
+  "bpm": 104,
+  "shape": "groove",
+  "description": "Optimistic hybrid orchestral (groove); suits major platform launches, keynotes."
+ },
+ {
+  "id": "hybrid-orchestral-energetic-drop",
+  "genre": "hybrid orchestral",
+  "moods": [
+   "energetic",
+   "exciting"
+  ],
+  "energy": "high",
+  "instruments": [
+   "staccato strings",
+   "brass swells",
+   "electronic percussion"
+  ],
+  "bpm": 90,
+  "shape": "drop",
+  "description": "Energetic hybrid orchestral (drop); suits major platform launches, keynotes."
+ },
+ {
+  "id": "hybrid-orchestral-energetic-groove",
+  "genre": "hybrid orchestral",
+  "moods": [
+   "energetic",
+   "exciting"
+  ],
+  "energy": "high",
+  "instruments": [
+   "staccato strings",
+   "brass swells",
+   "electronic percussion"
+  ],
+  "bpm": 104,
+  "shape": "groove",
+  "description": "Energetic hybrid orchestral (groove); suits major platform launches, keynotes."
+ },
+ {
+  "id": "hybrid-orchestral-focused-drop",
+  "genre": "hybrid orchestral",
+  "moods": [
+   "focused",
+   "calm"
+  ],
+  "energy": "low",
+  "instruments": [
+   "staccato strings",
+   "brass swells",
+   "electronic percussion"
+  ],
+  "bpm": 90,
+  "shape": "drop",
+  "description": "Focused hybrid orchestral (drop); suits major platform launches, keynotes."
+ },
+ {
+  "id": "hybrid-orchestral-focused-groove",
+  "genre": "hybrid orchestral",
+  "moods": [
+   "focused",
+   "calm"
+  ],
+  "energy": "low",
+  "instruments": [
+   "staccato strings",
+   "brass swells",
+   "electronic percussion"
+  ],
+  "bpm": 104,
+  "shape": "groove",
+  "description": "Focused hybrid orchestral (groove); suits major platform launches, keynotes."
+ },
+ {
+  "id": "hybrid-orchestral-premium-drop",
+  "genre": "hybrid orchestral",
+  "moods": [
+   "premium",
+   "elegant"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "staccato strings",
+   "brass swells",
+   "electronic percussion"
+  ],
+  "bpm": 90,
+  "shape": "drop",
+  "description": "Premium hybrid orchestral (drop); suits major platform launches, keynotes."
+ },
+ {
+  "id": "hybrid-orchestral-premium-groove",
+  "genre": "hybrid orchestral",
+  "moods": [
+   "premium",
+   "elegant"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "staccato strings",
+   "brass swells",
+   "electronic percussion"
+  ],
+  "bpm": 104,
+  "shape": "groove",
+  "description": "Premium hybrid orchestral (groove); suits major platform launches, keynotes."
+ },
+ {
+  "id": "hybrid-orchestral-playful-drop",
+  "genre": "hybrid orchestral",
+  "moods": [
+   "playful",
+   "fun"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "staccato strings",
+   "brass swells",
+   "electronic percussion"
+  ],
+  "bpm": 90,
+  "shape": "drop",
+  "description": "Playful hybrid orchestral (drop); suits major platform launches, keynotes."
+ },
+ {
+  "id": "hybrid-orchestral-playful-groove",
+  "genre": "hybrid orchestral",
+  "moods": [
+   "playful",
+   "fun"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "staccato strings",
+   "brass swells",
+   "electronic percussion"
+  ],
+  "bpm": 104,
+  "shape": "groove",
+  "description": "Playful hybrid orchestral (groove); suits major platform launches, keynotes."
+ },
+ {
+  "id": "acoustic-upbeat-confident-drop",
+  "genre": "acoustic upbeat",
+  "moods": [
+   "confident",
+   "driving"
+  ],
+  "energy": "high",
+  "instruments": [
+   "acoustic guitars",
+   "ukulele",
+   "hand claps",
+   "glockenspiel"
+  ],
+  "bpm": 100,
+  "shape": "drop",
+  "description": "Confident acoustic upbeat (drop); suits small-business and customer-success stories."
+ },
+ {
+  "id": "acoustic-upbeat-confident-groove",
+  "genre": "acoustic upbeat",
+  "moods": [
+   "confident",
+   "driving"
+  ],
+  "energy": "high",
+  "instruments": [
+   "acoustic guitars",
+   "ukulele",
+   "hand claps",
+   "glockenspiel"
+  ],
+  "bpm": 116,
+  "shape": "groove",
+  "description": "Confident acoustic upbeat (groove); suits small-business and customer-success stories."
+ },
+ {
+  "id": "acoustic-upbeat-optimistic-drop",
+  "genre": "acoustic upbeat",
+  "moods": [
+   "optimistic",
+   "bright"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "acoustic guitars",
+   "ukulele",
+   "hand claps",
+   "glockenspiel"
+  ],
+  "bpm": 100,
+  "shape": "drop",
+  "description": "Optimistic acoustic upbeat (drop); suits small-business and customer-success stories."
+ },
+ {
+  "id": "acoustic-upbeat-optimistic-groove",
+  "genre": "acoustic upbeat",
+  "moods": [
+   "optimistic",
+   "bright"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "acoustic guitars",
+   "ukulele",
+   "hand claps",
+   "glockenspiel"
+  ],
+  "bpm": 116,
+  "shape": "groove",
+  "description": "Optimistic acoustic upbeat (groove); suits small-business and customer-success stories."
+ },
+ {
+  "id": "acoustic-upbeat-energetic-drop",
+  "genre": "acoustic upbeat",
+  "moods": [
+   "energetic",
+   "exciting"
+  ],
+  "energy": "high",
+  "instruments": [
+   "acoustic guitars",
+   "ukulele",
+   "hand claps",
+   "glockenspiel"
+  ],
+  "bpm": 100,
+  "shape": "drop",
+  "description": "Energetic acoustic upbeat (drop); suits small-business and customer-success stories."
+ },
+ {
+  "id": "acoustic-upbeat-energetic-groove",
+  "genre": "acoustic upbeat",
+  "moods": [
+   "energetic",
+   "exciting"
+  ],
+  "energy": "high",
+  "instruments": [
+   "acoustic guitars",
+   "ukulele",
+   "hand claps",
+   "glockenspiel"
+  ],
+  "bpm": 116,
+  "shape": "groove",
+  "description": "Energetic acoustic upbeat (groove); suits small-business and customer-success stories."
+ },
+ {
+  "id": "acoustic-upbeat-focused-drop",
+  "genre": "acoustic upbeat",
+  "moods": [
+   "focused",
+   "calm"
+  ],
+  "energy": "low",
+  "instruments": [
+   "acoustic guitars",
+   "ukulele",
+   "hand claps",
+   "glockenspiel"
+  ],
+  "bpm": 100,
+  "shape": "drop",
+  "description": "Focused acoustic upbeat (drop); suits small-business and customer-success stories."
+ },
+ {
+  "id": "acoustic-upbeat-focused-groove",
+  "genre": "acoustic upbeat",
+  "moods": [
+   "focused",
+   "calm"
+  ],
+  "energy": "low",
+  "instruments": [
+   "acoustic guitars",
+   "ukulele",
+   "hand claps",
+   "glockenspiel"
+  ],
+  "bpm": 116,
+  "shape": "groove",
+  "description": "Focused acoustic upbeat (groove); suits small-business and customer-success stories."
+ },
+ {
+  "id": "acoustic-upbeat-premium-drop",
+  "genre": "acoustic upbeat",
+  "moods": [
+   "premium",
+   "elegant"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "acoustic guitars",
+   "ukulele",
+   "hand claps",
+   "glockenspiel"
+  ],
+  "bpm": 100,
+  "shape": "drop",
+  "description": "Premium acoustic upbeat (drop); suits small-business and customer-success stories."
+ },
+ {
+  "id": "acoustic-upbeat-premium-groove",
+  "genre": "acoustic upbeat",
+  "moods": [
+   "premium",
+   "elegant"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "acoustic guitars",
+   "ukulele",
+   "hand claps",
+   "glockenspiel"
+  ],
+  "bpm": 116,
+  "shape": "groove",
+  "description": "Premium acoustic upbeat (groove); suits small-business and customer-success stories."
+ },
+ {
+  "id": "acoustic-upbeat-playful-drop",
+  "genre": "acoustic upbeat",
+  "moods": [
+   "playful",
+   "fun"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "acoustic guitars",
+   "ukulele",
+   "hand claps",
+   "glockenspiel"
+  ],
+  "bpm": 100,
+  "shape": "drop",
+  "description": "Playful acoustic upbeat (drop); suits small-business and customer-success stories."
+ },
+ {
+  "id": "acoustic-upbeat-playful-groove",
+  "genre": "acoustic upbeat",
+  "moods": [
+   "playful",
+   "fun"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "acoustic guitars",
+   "ukulele",
+   "hand claps",
+   "glockenspiel"
+  ],
+  "bpm": 116,
+  "shape": "groove",
+  "description": "Playful acoustic upbeat (groove); suits small-business and customer-success stories."
+ },
+ {
+  "id": "liquid-dnb-confident-drop",
+  "genre": "liquid drum and bass",
+  "moods": [
+   "confident",
+   "driving"
+  ],
+  "energy": "high",
+  "instruments": [
+   "fast breakbeats",
+   "lush pads",
+   "rolling bass"
+  ],
+  "bpm": 170,
+  "shape": "drop",
+  "description": "Confident liquid drum and bass (drop); suits speed and automation, fast-cut montages."
+ },
+ {
+  "id": "liquid-dnb-confident-groove",
+  "genre": "liquid drum and bass",
+  "moods": [
+   "confident",
+   "driving"
+  ],
+  "energy": "high",
+  "instruments": [
+   "fast breakbeats",
+   "lush pads",
+   "rolling bass"
+  ],
+  "bpm": 174,
+  "shape": "groove",
+  "description": "Confident liquid drum and bass (groove); suits speed and automation, fast-cut montages."
+ },
+ {
+  "id": "liquid-dnb-optimistic-drop",
+  "genre": "liquid drum and bass",
+  "moods": [
+   "optimistic",
+   "bright"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "fast breakbeats",
+   "lush pads",
+   "rolling bass"
+  ],
+  "bpm": 170,
+  "shape": "drop",
+  "description": "Optimistic liquid drum and bass (drop); suits speed and automation, fast-cut montages."
+ },
+ {
+  "id": "liquid-dnb-optimistic-groove",
+  "genre": "liquid drum and bass",
+  "moods": [
+   "optimistic",
+   "bright"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "fast breakbeats",
+   "lush pads",
+   "rolling bass"
+  ],
+  "bpm": 174,
+  "shape": "groove",
+  "description": "Optimistic liquid drum and bass (groove); suits speed and automation, fast-cut montages."
+ },
+ {
+  "id": "liquid-dnb-energetic-drop",
+  "genre": "liquid drum and bass",
+  "moods": [
+   "energetic",
+   "exciting"
+  ],
+  "energy": "high",
+  "instruments": [
+   "fast breakbeats",
+   "lush pads",
+   "rolling bass"
+  ],
+  "bpm": 170,
+  "shape": "drop",
+  "description": "Energetic liquid drum and bass (drop); suits speed and automation, fast-cut montages."
+ },
+ {
+  "id": "liquid-dnb-energetic-groove",
+  "genre": "liquid drum and bass",
+  "moods": [
+   "energetic",
+   "exciting"
+  ],
+  "energy": "high",
+  "instruments": [
+   "fast breakbeats",
+   "lush pads",
+   "rolling bass"
+  ],
+  "bpm": 174,
+  "shape": "groove",
+  "description": "Energetic liquid drum and bass (groove); suits speed and automation, fast-cut montages."
+ },
+ {
+  "id": "liquid-dnb-focused-drop",
+  "genre": "liquid drum and bass",
+  "moods": [
+   "focused",
+   "calm"
+  ],
+  "energy": "low",
+  "instruments": [
+   "fast breakbeats",
+   "lush pads",
+   "rolling bass"
+  ],
+  "bpm": 170,
+  "shape": "drop",
+  "description": "Focused liquid drum and bass (drop); suits speed and automation, fast-cut montages."
+ },
+ {
+  "id": "liquid-dnb-focused-groove",
+  "genre": "liquid drum and bass",
+  "moods": [
+   "focused",
+   "calm"
+  ],
+  "energy": "low",
+  "instruments": [
+   "fast breakbeats",
+   "lush pads",
+   "rolling bass"
+  ],
+  "bpm": 174,
+  "shape": "groove",
+  "description": "Focused liquid drum and bass (groove); suits speed and automation, fast-cut montages."
+ },
+ {
+  "id": "liquid-dnb-premium-drop",
+  "genre": "liquid drum and bass",
+  "moods": [
+   "premium",
+   "elegant"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "fast breakbeats",
+   "lush pads",
+   "rolling bass"
+  ],
+  "bpm": 170,
+  "shape": "drop",
+  "description": "Premium liquid drum and bass (drop); suits speed and automation, fast-cut montages."
+ },
+ {
+  "id": "liquid-dnb-premium-groove",
+  "genre": "liquid drum and bass",
+  "moods": [
+   "premium",
+   "elegant"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "fast breakbeats",
+   "lush pads",
+   "rolling bass"
+  ],
+  "bpm": 174,
+  "shape": "groove",
+  "description": "Premium liquid drum and bass (groove); suits speed and automation, fast-cut montages."
+ },
+ {
+  "id": "liquid-dnb-playful-drop",
+  "genre": "liquid drum and bass",
+  "moods": [
+   "playful",
+   "fun"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "fast breakbeats",
+   "lush pads",
+   "rolling bass"
+  ],
+  "bpm": 170,
+  "shape": "drop",
+  "description": "Playful liquid drum and bass (drop); suits speed and automation, fast-cut montages."
+ },
+ {
+  "id": "liquid-dnb-playful-groove",
+  "genre": "liquid drum and bass",
+  "moods": [
+   "playful",
+   "fun"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "fast breakbeats",
+   "lush pads",
+   "rolling bass"
+  ],
+  "bpm": 174,
+  "shape": "groove",
+  "description": "Playful liquid drum and bass (groove); suits speed and automation, fast-cut montages."
+ },
+ {
+  "id": "trap-lite-confident-drop",
+  "genre": "clean trap",
+  "moods": [
+   "confident",
+   "driving"
+  ],
+  "energy": "high",
+  "instruments": [
+   "808 bass",
+   "crisp hats",
+   "dark synth bells"
+  ],
+  "bpm": 136,
+  "shape": "drop",
+  "description": "Confident clean trap (drop); suits bold, edgy social cut-downs."
+ },
+ {
+  "id": "trap-lite-confident-groove",
+  "genre": "clean trap",
+  "moods": [
+   "confident",
+   "driving"
+  ],
+  "energy": "high",
+  "instruments": [
+   "808 bass",
+   "crisp hats",
+   "dark synth bells"
+  ],
+  "bpm": 144,
+  "shape": "groove",
+  "description": "Confident clean trap (groove); suits bold, edgy social cut-downs."
+ },
+ {
+  "id": "trap-lite-optimistic-drop",
+  "genre": "clean trap",
+  "moods": [
+   "optimistic",
+   "bright"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "808 bass",
+   "crisp hats",
+   "dark synth bells"
+  ],
+  "bpm": 136,
+  "shape": "drop",
+  "description": "Optimistic clean trap (drop); suits bold, edgy social cut-downs."
+ },
+ {
+  "id": "trap-lite-optimistic-groove",
+  "genre": "clean trap",
+  "moods": [
+   "optimistic",
+   "bright"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "808 bass",
+   "crisp hats",
+   "dark synth bells"
+  ],
+  "bpm": 144,
+  "shape": "groove",
+  "description": "Optimistic clean trap (groove); suits bold, edgy social cut-downs."
+ },
+ {
+  "id": "trap-lite-energetic-drop",
+  "genre": "clean trap",
+  "moods": [
+   "energetic",
+   "exciting"
+  ],
+  "energy": "high",
+  "instruments": [
+   "808 bass",
+   "crisp hats",
+   "dark synth bells"
+  ],
+  "bpm": 136,
+  "shape": "drop",
+  "description": "Energetic clean trap (drop); suits bold, edgy social cut-downs."
+ },
+ {
+  "id": "trap-lite-energetic-groove",
+  "genre": "clean trap",
+  "moods": [
+   "energetic",
+   "exciting"
+  ],
+  "energy": "high",
+  "instruments": [
+   "808 bass",
+   "crisp hats",
+   "dark synth bells"
+  ],
+  "bpm": 144,
+  "shape": "groove",
+  "description": "Energetic clean trap (groove); suits bold, edgy social cut-downs."
+ },
+ {
+  "id": "trap-lite-focused-drop",
+  "genre": "clean trap",
+  "moods": [
+   "focused",
+   "calm"
+  ],
+  "energy": "low",
+  "instruments": [
+   "808 bass",
+   "crisp hats",
+   "dark synth bells"
+  ],
+  "bpm": 136,
+  "shape": "drop",
+  "description": "Focused clean trap (drop); suits bold, edgy social cut-downs."
+ },
+ {
+  "id": "trap-lite-focused-groove",
+  "genre": "clean trap",
+  "moods": [
+   "focused",
+   "calm"
+  ],
+  "energy": "low",
+  "instruments": [
+   "808 bass",
+   "crisp hats",
+   "dark synth bells"
+  ],
+  "bpm": 144,
+  "shape": "groove",
+  "description": "Focused clean trap (groove); suits bold, edgy social cut-downs."
+ },
+ {
+  "id": "trap-lite-premium-drop",
+  "genre": "clean trap",
+  "moods": [
+   "premium",
+   "elegant"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "808 bass",
+   "crisp hats",
+   "dark synth bells"
+  ],
+  "bpm": 136,
+  "shape": "drop",
+  "description": "Premium clean trap (drop); suits bold, edgy social cut-downs."
+ },
+ {
+  "id": "trap-lite-premium-groove",
+  "genre": "clean trap",
+  "moods": [
+   "premium",
+   "elegant"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "808 bass",
+   "crisp hats",
+   "dark synth bells"
+  ],
+  "bpm": 144,
+  "shape": "groove",
+  "description": "Premium clean trap (groove); suits bold, edgy social cut-downs."
+ },
+ {
+  "id": "trap-lite-playful-drop",
+  "genre": "clean trap",
+  "moods": [
+   "playful",
+   "fun"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "808 bass",
+   "crisp hats",
+   "dark synth bells"
+  ],
+  "bpm": 136,
+  "shape": "drop",
+  "description": "Playful clean trap (drop); suits bold, edgy social cut-downs."
+ },
+ {
+  "id": "trap-lite-playful-groove",
+  "genre": "clean trap",
+  "moods": [
+   "playful",
+   "fun"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "808 bass",
+   "crisp hats",
+   "dark synth bells"
+  ],
+  "bpm": 144,
+  "shape": "groove",
+  "description": "Playful clean trap (groove); suits bold, edgy social cut-downs."
+ },
+ {
+  "id": "piano-minimal-confident-drop",
+  "genre": "minimal piano and electronics",
+  "moods": [
+   "confident",
+   "driving"
+  ],
+  "energy": "high",
+  "instruments": [
+   "felt piano",
+   "soft kick",
+   "light glitch"
+  ],
+  "bpm": 88,
+  "shape": "drop",
+  "description": "Confident minimal piano and electronics (drop); suits human impact, care and support stories."
+ },
+ {
+  "id": "piano-minimal-confident-groove",
+  "genre": "minimal piano and electronics",
+  "moods": [
+   "confident",
+   "driving"
+  ],
+  "energy": "high",
+  "instruments": [
+   "felt piano",
+   "soft kick",
+   "light glitch"
+  ],
+  "bpm": 100,
+  "shape": "groove",
+  "description": "Confident minimal piano and electronics (groove); suits human impact, care and support stories."
+ },
+ {
+  "id": "piano-minimal-optimistic-drop",
+  "genre": "minimal piano and electronics",
+  "moods": [
+   "optimistic",
+   "bright"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "felt piano",
+   "soft kick",
+   "light glitch"
+  ],
+  "bpm": 88,
+  "shape": "drop",
+  "description": "Optimistic minimal piano and electronics (drop); suits human impact, care and support stories."
+ },
+ {
+  "id": "piano-minimal-optimistic-groove",
+  "genre": "minimal piano and electronics",
+  "moods": [
+   "optimistic",
+   "bright"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "felt piano",
+   "soft kick",
+   "light glitch"
+  ],
+  "bpm": 100,
+  "shape": "groove",
+  "description": "Optimistic minimal piano and electronics (groove); suits human impact, care and support stories."
+ },
+ {
+  "id": "piano-minimal-energetic-drop",
+  "genre": "minimal piano and electronics",
+  "moods": [
+   "energetic",
+   "exciting"
+  ],
+  "energy": "high",
+  "instruments": [
+   "felt piano",
+   "soft kick",
+   "light glitch"
+  ],
+  "bpm": 88,
+  "shape": "drop",
+  "description": "Energetic minimal piano and electronics (drop); suits human impact, care and support stories."
+ },
+ {
+  "id": "piano-minimal-energetic-groove",
+  "genre": "minimal piano and electronics",
+  "moods": [
+   "energetic",
+   "exciting"
+  ],
+  "energy": "high",
+  "instruments": [
+   "felt piano",
+   "soft kick",
+   "light glitch"
+  ],
+  "bpm": 100,
+  "shape": "groove",
+  "description": "Energetic minimal piano and electronics (groove); suits human impact, care and support stories."
+ },
+ {
+  "id": "piano-minimal-focused-drop",
+  "genre": "minimal piano and electronics",
+  "moods": [
+   "focused",
+   "calm"
+  ],
+  "energy": "low",
+  "instruments": [
+   "felt piano",
+   "soft kick",
+   "light glitch"
+  ],
+  "bpm": 88,
+  "shape": "drop",
+  "description": "Focused minimal piano and electronics (drop); suits human impact, care and support stories."
+ },
+ {
+  "id": "piano-minimal-focused-groove",
+  "genre": "minimal piano and electronics",
+  "moods": [
+   "focused",
+   "calm"
+  ],
+  "energy": "low",
+  "instruments": [
+   "felt piano",
+   "soft kick",
+   "light glitch"
+  ],
+  "bpm": 100,
+  "shape": "groove",
+  "description": "Focused minimal piano and electronics (groove); suits human impact, care and support stories."
+ },
+ {
+  "id": "piano-minimal-premium-drop",
+  "genre": "minimal piano and electronics",
+  "moods": [
+   "premium",
+   "elegant"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "felt piano",
+   "soft kick",
+   "light glitch"
+  ],
+  "bpm": 88,
+  "shape": "drop",
+  "description": "Premium minimal piano and electronics (drop); suits human impact, care and support stories."
+ },
+ {
+  "id": "piano-minimal-premium-groove",
+  "genre": "minimal piano and electronics",
+  "moods": [
+   "premium",
+   "elegant"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "felt piano",
+   "soft kick",
+   "light glitch"
+  ],
+  "bpm": 100,
+  "shape": "groove",
+  "description": "Premium minimal piano and electronics (groove); suits human impact, care and support stories."
+ },
+ {
+  "id": "piano-minimal-playful-drop",
+  "genre": "minimal piano and electronics",
+  "moods": [
+   "playful",
+   "fun"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "felt piano",
+   "soft kick",
+   "light glitch"
+  ],
+  "bpm": 88,
+  "shape": "drop",
+  "description": "Playful minimal piano and electronics (drop); suits human impact, care and support stories."
+ },
+ {
+  "id": "piano-minimal-playful-groove",
+  "genre": "minimal piano and electronics",
+  "moods": [
+   "playful",
+   "fun"
+  ],
+  "energy": "medium",
+  "instruments": [
+   "felt piano",
+   "soft kick",
+   "light glitch"
+  ],
+  "bpm": 100,
+  "shape": "groove",
+  "description": "Playful minimal piano and electronics (groove); suits human impact, care and support stories."
+ }
+]

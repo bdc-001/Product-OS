@@ -1,0 +1,93 @@
+Area,Table,What it holds
+Accounts and workspaces,users,"A person who can sign in (email + password, or Google / Microsoft through authn)."
+Accounts and workspaces,workspaces,A tenant.
+Accounts and workspaces,memberships,"Links a user to a workspace with a role: owner, admin, a team role (sales, marketing, product), member or a custom role (custom:<id>)."
+Accounts and workspaces,workspace_roles,"A workspace's own roles (app/access.py): a name and a level (none, view, edit, manage) per section module."
+Accounts and workspaces,auth_sessions,"One signed-in browser: the hash of its current refresh token (and the previous one, to catch a replayed token), the workspace it entered, and its idle and absolute limits."
+Accounts and workspaces,auth_tokens,"One-time links: confirm an email (24 h), an invitation (7 days) or a password reset (30 min)."
+Accounts and workspaces,password_history,Earlier password hashes of a user: the last few cannot be used again.
+Accounts and workspaces,sso_identities,"A Google or Microsoft account linked to a user (provider + its user id), once the provider confirmed the email."
+Accounts and workspaces,platform_settings,Install-wide settings internal staff change without a deploy.
+Accounts and workspaces,db_query_log,"Every query run in the internal DB console (read-only, internal admins and owners): who, the SQL, and whether it ran, was blocked or failed."
+Workspace configuration,connections,"Credentials and settings for one integration (Jira, Zoho Cliq, OpenAI, Google, Bitbucket, HeyGen, SMTP, ...)."
+Workspace configuration,repositories,"The product Git repository the workspace tracks: where to fetch it, which branches matter, which folders are released, and the frontend folder used for screenshots."
+Workspace configuration,people,"Team directory: maps a teammate to their Jira account and Cliq user, so briefings and nudges reach the right person."
+Workspace configuration,pipeline_configs,"One row per pipeline per workspace: whether it is on, its cron schedule, its saved settings and when it fires next."
+Workspace configuration,audit_events,"Log of configuration changes: who changed what and when (connections, repositories, members, pipelines)."
+"Jobs, usage and storage",runs,"Every background job: pipeline runs (Daily sync, Release notes, ...), one-off jobs (campaign generation, artifact builds) and briefing runs (kind = briefing-run:u<id>, one per member)."
+"Jobs, usage and storage",llm_usage,"One row per LLM call: which product surface asked, which model, how many tokens, and for which user."
+"Jobs, usage and storage",usage_daily,"LLM usage totals per workspace, workspace-local day, surface, model and user."
+"Jobs, usage and storage",stored_files,"One row per generated file that reached Google Drive (campaign asset, artifact PDF, release-note file), written next to the owner's JSON record."
+"Personal: Jira, Cliq and briefings",jira_issues,"A cached copy of a Jira ticket from the configured projects, including comments and change history."
+"Personal: Jira, Cliq and briefings",issue_changes,"Individual field changes on Jira tickets (status, assignee, ...), with a noise flag and an impact level."
+"Personal: Jira, Cliq and briefings",cliq_chats,A Zoho Cliq chat or channel the workspace reads.
+"Personal: Jira, Cliq and briefings",cliq_messages,"A Cliq message, with whether it looks relevant to product work and which ticket keys it mentions."
+"Personal: Jira, Cliq and briefings",correlations,A link between a Jira ticket and a Cliq message.
+"Personal: Jira, Cliq and briefings",pm_insights,"Insights produced by a briefing run: blockers, risks, suggested actions, each with sources and a confidence."
+"Personal: Jira, Cliq and briefings",standups,"One generated briefing: what needs attention, what is at risk, what finished, team signals, actions for today and the week, and the Cliq message that was sent."
+"Personal: Jira, Cliq and briefings",evaluations,"Automatic quality scores for one standup (0 to 1): signal detection, prioritisation, grounding, actionability, completeness, noise, hallucination."
+"Personal: Jira, Cliq and briefings",hidden_cards,"Cards a member dismissed on their overview, so they stay hidden across refreshes."
+"Personal: Jira, Cliq and briefings",user_preferences,"A member's own settings in a workspace: whether their scheduled briefing goes to Cliq and/or email, and how the briefing knows them (name, Cliq ID, mentions)."
+Codebase,codebase_snapshots,"One indexing pass over a branch of the product repository: the commit, how far it is from the remote, module count and a summary of recent changes."
+Codebase,codebase_modules,"A service or module found in a snapshot, with an LLM summary, docs excerpt, folder tree and capabilities."
+Codebase,codebase_asks,"A question asked about the codebase, its plain-language answer (with steps, where, limits) and its cited source files; follow-ups link to the question they continue."
+Codebase,code_indexes,"One indexed branch of a repository that Codebase questions are answered from: its status (queued, indexing, ready, failed), the commit it read, file counts, and whether Settings keeps it fresh."
+Codebase,repository_projects,"A named part of a repository (a folder) people can limit Codebase questions to, set in Settings → Repositories."
+Codebase,git_stashes,"Local changes the app stashed in a local-folder checkout before pulling, so they can be restored."
+Releases and comms,release_jobs,One release-notes job.
+Releases and comms,release_packs,"A generated communication pack: angle, internal update, release notes, newsletter blocks and artifacts."
+Product marketing,marketing_features,A product feature that marketing can talk about.
+Product marketing,marketing_scans,"Records which merges and commits discovery has already read, so each change is assessed once."
+Product marketing,marketing_scan_failures,"Discovery windows that failed: retried after new windows, and after 3 failed runs kept for an admin's Retry."
+Product marketing,marketing_campaigns,"One campaign produced for a feature: the generated content per format (posts, one-pager, carousel, films), its asset files and the Drive folder."
+Product marketing,avatar_videos,"A HeyGen presenter (talking avatar) video: script, avatar and voice choices, render status and the downloaded result."
+Product marketing,brand_files,"One row per logo, example page or film reference a workspace uploaded (AC-4640)."
+Product marketing,design_system_versions,Every saved version of a workspace's design system (AC-4629); restoring one saves it again as a new version.
+Product marketing,market_topics,One row per topic of a workspace's market (AC-4640): plain words that make a Market watch item relevant.
+Product marketing,workspace_launch_areas,"One product area of the Launches table (AC-4640), in tie-break order."
+Product marketing,brand_voices,"One voice of the workspace's Brand voices library (AC-4640 K1), picked from a provider's live list."
+Sales,sales_deals,"A sales opportunity shared by the team: company, use case, stage, owner, milestone and notes; optionally linked to one HubSpot deal (snapshot in hubspot)."
+Sales,sales_contacts,A person on a sales opportunity.
+Sales,sales_tasks,"A next step on an opportunity (email, WhatsApp, call or internal) with a due day and owner."
+Sales,sales_interactions,"A logged conversation or update (note, call, meeting, email, reply) with when it happened."
+Sales,sales_config,"Settings → Sales: the HubSpot pipeline and stages that Pull from HubSpot reads, plus the pipeline list last loaded from HubSpot."
+Sales,sales_sources,"One piece of customer evidence for one deal (meeting, transcript, email, CRM activity, upload, note) with its original text, participants and where it was found."
+Sales,sales_recovery,"The last search of one provider (calendar, fireflies, gmail, hubspot) for one deal: queries, window, accounts, counts, coverage warnings, error and the next allowed time."
+Sales,sales_meeting_checks,"Calendar → Fireflies: whether a past meeting of a deal has a recording, with a cooldown (6 h for recent meetings, 24 h for older ones) so it is not asked again too soon."
+Sales,sales_uploads,"A file a person added as evidence, its stored original, and how its text was read (text, docx, pdf, vision, speech) or why it failed."
+Sales,sales_deleted_deals,A HubSpot deal deleted in Loop: the daily sync does not import it again; pulling it by hand removes the marker.
+Sales,sales_provider_usage,Requests each member's Fireflies key made per UTC day and when Fireflies asked to wait (the plan's budget).
+Sales,sales_assessments,"One version of a deal's understanding (decision, milestone, thesis, commercials, risks, unknowns) written from the accepted evidence (evidence_hash, source_ids)."
+Sales,sales_people,"Someone on a deal (customer, partner, own team, unknown) with buying role, identity and the evidence they appear in."
+Sales,sales_beliefs,"Where one person (or the account) stands on one of the eight belief dimensions in one assessment, with cited quotes."
+Sales,sales_facts,A fact or timeline event of one assessment with its source and the exact words it rests on.
+Sales,sales_digests,"The verbatim passages chosen from one long source, cached by its text hash (long evidence is read once)."
+Sales,sales_issues,A recurring preparation problem of one deal and step (EX ticket) with its count and last attempts; resolved when the step succeeds.
+Sales,sales_plans,"One outreach batch of a deal (window, budget, batch size, the understanding it was made from, the model's decision brief, steps the rules left out)."
+Sales,sales_outcomes,"What really happened on a deal, reported by a person (reply, conversation, no response, sent, done, skipped, defer, opt-out, rejected), with its effects applied in code."
+Sales,sales_suppressions,"A company key, email or phone that must not be contacted; every step to it fails its check."
+Sales,sales_attention_reviews,"A Needs attention item someone marked ""Reviewed today"" (hidden for that day while the situation is unchanged)."
+Sales,sales_knowledge_roots,"A Google Drive folder or file the workspace's product knowledge is read from (read only, the workspace's service account)."
+Sales,sales_knowledge_files,"A Drive file under a knowledge root: its version, whether its text is indexed, or why not (unsupported, too large, failed, removed)."
+Sales,sales_knowledge_chunks,"A passage of an indexed file (≤4,000 characters, overlapping) with its place (page, tab and rows)."
+Sales,sales_folders,"A content library folder: Shared sales content, one per deal, or custom (nested)."
+Sales,sales_assets,A file in the content library (uploaded or generated collateral) with its sharing state.
+Sales,sales_checks,"One interaction check of a deal: what changed in its sources (customer, our own activity, uncertain) and the result (unchanged, activity_only, incomplete, updated, kept, failed)."
+Sales,sales_improve_items,An objection or knowledge gap from one assessment with verbatim proof of the customer's need and of the answer that fell short; shown on Improve while both scores are at least 80 and the assessment is current.
+Sales,sales_reminders,"One team reminder for one person on one day (one per day across email and WhatsApp), reserved before sending: pending, accepted, failed or unknown (resolved by a person)."
+Market watch,competitors,"A competitor the workspace tracks, with the pages to watch (changelog, blog, pricing, G2)."
+Market watch,competitor_signals,"Something a competitor published (changelog entry, blog post, pricing change, news), summarised and tagged."
+Market watch,pricing_snapshots,"A fetched copy of a competitor's pricing page, flagged when it changed since the last fetch."
+Market watch,market_watches,"An industry, compliance or integration source to monitor (regulator pages, partner changelogs, news)."
+Market watch,market_signals,"An item found on a market watch source, with whether it affects the roadmap."
+Market watch,parity_capabilities,One row of the feature parity grid: a capability and how well each competitor covers it.
+Documents and planning,prds,"A product requirements document (Markdown), optionally generated from tickets and code."
+Documents and planning,daily_notes,"Notes: daily notes, meeting notes, decisions and learnings, stored as text and editor blocks, with stored flags for the action/decision/learning filters."
+Documents and planning,library_documents,"A document in the library (LMS): uploaded files and saved PRD PDFs, with extracted text for search."
+Documents and planning,roadmaps,"A member's own quarterly roadmap: months and the epics planned in each, from their Jira."
+Prototypes,prototypes,An interactive prototype built in the studio.
+Prototypes,prototype_files,A source file of a prototype (React/Vite).
+Prototypes,prototype_messages,The chat that drives a prototype: user requests and assistant replies.
+Copilot,copilot_messages,One line of a user's Copilot conversation log.
+Copilot,copilot_plans,"A plan Copilot proposed: its answer plus Jira actions (create, comment, assign, transition) waiting for approval, and their results once run."
+Copilot,copilot_audit,"Audit trail of every Copilot plan that was run against Jira: the exact plan, its hash, who ran it and the results."

@@ -1,0 +1,854 @@
+{
+ "version": 2,
+ "about": "Product-film building blocks, not a look. Import from '@studio/kit'. Every component takes the workspace's design system's colours and fonts (usePalette(), TYPE), picks readable text for the surface it sits on, and reports its boxes and timings in check renders so the film can be audited automatically. The film's look is the film's own choice: a preset from `styles` below (the composition root then tunes every component's colours for it), pieces from several, or a custom look from the script's `look`; compose these blocks into it and write your own motion wherever they do not fit (useTimeline drives anime.js timelines deterministically from the frame).",
+ "rules": [
+  "The kit has no house style: no default background or text effect. Choose each block because the shot needs it. Hand-overs between rows are named in the transcript (`into`) and rendered by the film shell (kit transitions).",
+  "Every action has a cause: a word being spoken, a sound cue, a click, a value changing. Pacing is the film's own: a shot may move (a push, parallax between layers) or hold while its moment is read.",
+  "Text stays inside the 6% safe margins and on the TYPE scale (nothing under 32 px; captions 48 px; headlines 96-140 px). Put text that must stay readable in SafeFrame's `hud`, not under a moving camera.",
+  "Rebuild product screenshots exactly with the UI primitives (Window, Field, Button, Toggle, ListRow, Badge, ChatThread, Card): the same layout, labels and values as the screenshot, larger and alive. Use ScreenCard only when the real image itself must be seen.",
+  "People appear only through PhotoCard with the cast's staged portraits; never draw a person.",
+  "Use only kit text components (Text, Words, Letters, Kicker, Counter, the UI primitives) for words on screen, so the check render can measure them.",
+  "Sound follows picture: every click, typed field, toggle, wipe, counter landing and logo reveal has a cue in the script's sfx list at the same frame.",
+  "Styles are presets the kit does well, never a limit: a film may use one, take pieces from several, or build its own look. Every piece works in any film; keep the film's look consistent from scene to scene.",
+  "Motion is driven by the frame only (useCurrentFrame, interpolate with clamped ends, spring, useTimeline). CSS transitions, CSS animations and animation classes do not render; never use them, and never Math.random (use remotion's random(seed)).",
+  "Motion inside a shot, when it has some: a camera move (PunchIn, Camera), parallax layers (Layer), pieces arriving on springs, data arriving, a cursor acting. A row that only swaps text on a static layout reads as a slide deck.",
+  "Text stays on screen long enough to read: at least 0.3 s per word plus 0.6 s.",
+  "Arrivals land on springs (appleSpring with SPRINGS.ui for interface pieces, SPRINGS.hero for type and product; no snapping, no dead stop); exits accelerate away; one motion personality for the whole film (motion below). A brand's motion notes shape ease and colour.",
+  "Avoid slide-deck furniture: corner labels, slide counters, a headline held on the left beside a card, headlines typed letter by letter, cards with status dots and nothing happening.",
+  "The design system's effects (props.brand.effects: gradients, shadows, label_case, accent) win over any style: every kit piece follows them (a dark keynote on a flat brand uses its dark ground and flat panels); your own code follows them too.",
+  "Motion grammar (capabilities, never an allow-list): continuous camera (Drift, Camera), parallax (Layer), line-by-line type (LineReveal), words swapped on the beat (WordSwap), the product turning into place (DeviceTurn), a screen separating into layers (ExplodedUI), the element a shot ends on becoming the next shot (HeroMorph), the camera diving into an element (ZoomThrough), masks (MaskWipe, WipeFrom), a flat colour field taking the frame (ColourField). Depth comes from scale, layers and dimming the far layer; blur and soft light only where the design system's effects allow them.",
+  "Hand-overs: the film shell renders a row's `into` (push, push-up, whip, zoom-through, mask-wipe, morph, colour-wipe, dip, cut) with the outgoing scene playing on under the incoming one. For zoom-through, mask-wipe and morph, the outgoing scene exports `handover` = {x, y, w, h, fill} (composition px; fill = the element's colour or a palette key) of the element the next shot grows from, and the incoming scene starts with that element's continuation and its content already arriving. Never fade through an empty frame.",
+  "People: the cast's portraits (PhotoCard) or the row's stock footage (BRoll); never draw a person. Footage follows the brand's imagery rules and the market, and never stands in for the product.",
+  "On-screen text besides the caption is 1-4 keywords.",
+  "Captions belong to the film shell (one layer, line by line, from the voice's timings): a scene never draws captions or the narration as text; keep the top 14% of the frame clear.",
+  "Content events may land on scene.beats (an element arrives, types, is clicked or swaps); how long a shot holds is the film's own choice."
+ ],
+ "components": [
+  {
+   "name": "TYPE",
+   "group": "foundation",
+   "use": "The type scale: display 140, headline 108, title 72, lead 56, caption 48, body 40, label 34, small 32 (min 32).",
+   "props": "TYPE.<role>.size; typeStyle(palette, role, size?) → CSSProperties",
+   "rules": "Every text component takes `role`; raise sizes, never go below TYPE.min.",
+   "sound": ""
+  },
+  {
+   "name": "usePalette",
+   "group": "foundation",
+   "use": "The design system's colours (primary, deep, accent, ink, muted, surface, background, soft, soft2, line, success, warning, danger), font stacks and radius.",
+   "props": "const p = usePalette(); p.tone('problem'|'product'|'success'|...)",
+   "rules": "The only source of colour. onFill(fill) picks readable text on a fill; OnSurface fill={...} tells kit text what it sits on.",
+   "sound": ""
+  },
+  {
+   "name": "useTimeline",
+   "group": "foundation",
+   "use": "An anime.js timeline seeked to the current frame (paused, deterministic): complex multi-step choreography on plain values.",
+   "props": "const v = useTimeline((tl) => { const o = {x: 0}; tl.add(o, {x: 400, duration: 600, ease: 'outExpo'}, 200); return o; }, deps)",
+   "rules": "Times are ms on the timeline (frame / fps × 1000). Tween plain objects and read them in styles; never target DOM nodes. Use interpolate/spring when one value is enough.",
+   "sound": "cue the moments the timeline lands"
+  },
+  {
+   "name": "Shot",
+   "group": "stage",
+   "use": "Optional scene wrapper: a flat background in a design-system colour and a cut.",
+   "props": "<Shot frames tone?='light'|'dark'|'surface' transition?='none'|'fade'|'slide' backdrop?='plain'|'none'>",
+   "rules": "Defaults are a flat background and a hard cut.",
+   "sound": "a soft whoosh only on 'slide'"
+  },
+  {
+   "name": "Camera",
+   "group": "stage",
+   "use": "The camera rig: keyframed pan x/y, scale s, roll r, yaw ry, glided between, plus jolts (short shakes on impact frames).",
+   "props": "<Camera keys=[{f, x?, y?, s?, r?, ry?}] jolts?=[frames] origin?>",
+   "rules": "At least two keys so held shots breathe. Unclamped: keep text out of it (use SafeFrame).",
+   "sound": "impact or boom on each jolt"
+  },
+  {
+   "name": "SafeFrame",
+   "group": "stage",
+   "use": "A camera that can never show past its content, with a fixed HUD for text inside the safe margins.",
+   "props": "<SafeFrame keys jolts? maxScale?=1.15 hud?={<>text</>} background?>full-frame content</SafeFrame>",
+   "rules": "Scale is clamped to 1..maxScale, roll to ±3° (and only what the scale covers), no yaw, pan so the content always covers the frame. Content must fill the frame. Headlines, captions and labels go in `hud`.",
+   "sound": "impact on jolts"
+  },
+  {
+   "name": "SafeArea",
+   "group": "stage",
+   "use": "A box inset by the 6% safe margins, for positioning text.",
+   "props": "<SafeArea style?>",
+   "rules": "",
+   "sound": ""
+  },
+  {
+   "name": "Layer",
+   "group": "stage",
+   "use": "A parallax layer: moves by travel × depth (near > 1, far < 1).",
+   "props": "<Layer travel depth axis?='x'|'y'>",
+   "rules": "Drive `travel` from the camera move so layers separate.",
+   "sound": ""
+  },
+  {
+   "name": "MaskWipe",
+   "group": "stage",
+   "use": "Reveal content with a moving mask from one side.",
+   "props": "<MaskWipe at frames? from?='left'|'right'|'top'|'bottom'>children</MaskWipe>",
+   "rules": "",
+   "sound": "swoosh as it starts"
+  },
+  {
+   "name": "WipeFrom",
+   "group": "stage",
+   "use": "A transition that grows out of an element's box (the button just pressed, the card just chosen) until it covers the frame.",
+   "props": "<WipeFrom rect={{x,y,w,h}} at frames?=18 color? shape?='circle'|'rect'>next shot?</WipeFrom>",
+   "rules": "rect is the element's box in the frame's px; its fill is the colour the next scene opens on.",
+   "sound": "whoosh on `at`"
+  },
+  {
+   "name": "Grade",
+   "group": "stage",
+   "use": "Desaturate and dim a problem act; animate the grade back when the product arrives.",
+   "props": "<Grade amount=0..1 to? at? frames?>",
+   "rules": "",
+   "sound": "a lift or riser where colour returns"
+  },
+  {
+   "name": "Text",
+   "group": "type",
+   "use": "Any line of text on the type scale (measured in check renders).",
+   "props": "<Text role?='body' at? enter?='none'|'fade'|'rise'|'mask' color? align? maxWidth?>string</Text>",
+   "rules": "Use for every label you write yourself.",
+   "sound": ""
+  },
+  {
+   "name": "Words",
+   "group": "type",
+   "use": "Kinetic headline: words slide up through masks one by one; accent words in a colour.",
+   "props": "<Words text at step?=4 role?='headline' accent?=[words] accentColor? align? maxWidth?>",
+   "rules": "Start on the spoken word (scene.words). At most ~8 words.",
+   "sound": "soft hit on the first word"
+  },
+  {
+   "name": "Letters",
+   "group": "type",
+   "use": "Letters punching in one by one: a name or a number.",
+   "props": "<Letters text at step?=2 role?='display' color?>",
+   "rules": "Short words only.",
+   "sound": "tick per letter or one impact"
+  },
+  {
+   "name": "MaskSlide",
+   "group": "type",
+   "use": "Any content sliding up through its own mask.",
+   "props": "<MaskSlide at>children</MaskSlide>",
+   "rules": "",
+   "sound": ""
+  },
+  {
+   "name": "Punch",
+   "group": "type",
+   "use": "Slam in from a larger scale with weight.",
+   "props": "<Punch at from?=1.6>children</Punch>",
+   "rules": "",
+   "sound": "impact on `at`"
+  },
+  {
+   "name": "Rise",
+   "group": "type",
+   "use": "Rise in from below with a spring.",
+   "props": "<Rise at dy?=40 dx?=0>children</Rise>",
+   "rules": "",
+   "sound": ""
+  },
+  {
+   "name": "Flip",
+   "group": "type",
+   "use": "A card flipping into view around its top edge.",
+   "props": "<Flip at>children</Flip>",
+   "rules": "",
+   "sound": "soft flick"
+  },
+  {
+   "name": "Kicker",
+   "group": "type",
+   "use": "A small uppercase pill that annotates UI ('NEW', 'LIVE', 'STEP 2').",
+   "props": "<Kicker text at? tone?='primary'|'success'|'warning'|'danger'|'problem'|'product'|'neutral' variant?='soft'|'solid'|'outline'>",
+   "rules": "Next to what it names, never over it; at most 3 per scene. Its case follows the design system's label_case.",
+   "sound": "pop on `at`"
+  },
+  {
+   "name": "Caption",
+   "group": "type",
+   "use": "Captions are drawn by the film shell, line by line, in one layer above every scene: scenes never draw captions.",
+   "props": "<Caption scene highlight?=word|[words] tone?='product'|'problem' plate?=true maxWords?=7 position?='top'|'bottom'>",
+   "rules": "Never use it in a scene; keep the top caption band (top 14%) clear.",
+   "sound": ""
+  },
+  {
+   "name": "Counter",
+   "group": "type",
+   "use": "A number counting to a figure from the brief.",
+   "props": "<Counter to from? at? frames?=40 role?='display' prefix? suffix? decimals?>",
+   "rules": "Only numbers in the brief.",
+   "sound": "tick or success when it lands"
+  },
+  {
+   "name": "typed",
+   "group": "type",
+   "use": "Helper: the part of a string typed by a frame; keyFrames() gives each key's frame.",
+   "props": "typed(text, frame, at, cps?, fps?)",
+   "rules": "Prefer Field or ChatThread, which report key events.",
+   "sound": "keys"
+  },
+  {
+   "name": "Window",
+   "group": "ui",
+   "use": "An app window (title bar and body) to rebuild a screenshot as live UI.",
+   "props": "<Window width height? title? aside? chrome?='app'|'browser'|'none' at? padding?=40>",
+   "rules": "Match the screenshot's structure and labels; zoom to the part that matters.",
+   "sound": "soft swoosh on `at`"
+  },
+  {
+   "name": "Card",
+   "group": "ui",
+   "use": "A filled panel inside a rebuilt screen, or a stat tile.",
+   "props": "<Card width? height? tone?='surface'|'background'|'primary' at? padding?>",
+   "rules": "",
+   "sound": ""
+  },
+  {
+   "name": "Field",
+   "group": "ui",
+   "use": "A labelled input whose value types in with a caret.",
+   "props": "<Field label? value at cps?=24 focusAt? placeholder? width? multiline?>",
+   "rules": "Under ~60 characters.",
+   "sound": "keyboard over the typing span (reported as key events)"
+  },
+  {
+   "name": "Button",
+   "group": "ui",
+   "use": "A button moving through states: idle → hover → press → loading → done.",
+   "props": "<Button label at? hoverAt? pressAt? loadingAt? doneAt? doneLabel? loadingLabel? variant?='primary'|'secondary' size?='md'|'lg'>",
+   "rules": "A Cursor click lands on pressAt.",
+   "sound": "click on pressAt, success on doneAt"
+  },
+  {
+   "name": "Toggle",
+   "group": "ui",
+   "use": "A switch that turns on (and off) at given frames.",
+   "props": "<Toggle at offAt? label?>",
+   "rules": "",
+   "sound": "soft click on `at`"
+  },
+  {
+   "name": "ListRow",
+   "group": "ui",
+   "use": "A row of a list or table: avatar initials, title, meta, value, badge; can be selected.",
+   "props": "<ListRow title meta? initials? value? badge?={text, tone} at? selectAt?>",
+   "rules": "",
+   "sound": "tick on selectAt"
+  },
+  {
+   "name": "Badge",
+   "group": "ui",
+   "use": "A status pill in a tone colour.",
+   "props": "<Badge text tone?='neutral'|'success'|'warning'|'danger'|'primary' at?>",
+   "rules": "",
+   "sound": "pop when it changes"
+  },
+  {
+   "name": "ChatThread",
+   "group": "ui",
+   "use": "An assistant conversation: a user message types in, tool steps spin then tick one by one, the answer streams in word by word.",
+   "props": "<ChatThread width height messages=[{from:'user'|'assistant'|'tool', at, text?, cps?, wps?, steps?:[{label, at, doneAt?}]}]>",
+   "rules": "Newest at the bottom; older messages scroll out of the box.",
+   "sound": "keys under the typing, a tick per tool step, a soft swell as the answer streams"
+  },
+  {
+   "name": "Cursor",
+   "group": "ui",
+   "use": "A pointer gliding on gentle arcs between waypoints and clicking with a squeeze and a ripple.",
+   "props": "<Cursor path=[{x, y, at, click?}] size?>",
+   "rules": "Coordinates are px in its parent; 18-30 frames between points; clicks land on real controls (reported as click events).",
+   "sound": "click on every click waypoint"
+  },
+  {
+   "name": "PhotoCard",
+   "group": "ui",
+   "use": "A cast member's portrait in a rounded frame with name and role; can change expression.",
+   "props": "<PhotoCard src name role? swapTo? swapAt? width?=420 aspect?=0.8 at? label?='below'|'inside'>",
+   "rules": "The only way people appear. src/swapTo are staged portrait asset names of the same person.",
+   "sound": "soft pop on `at`"
+  },
+  {
+   "name": "ScreenCard",
+   "group": "ui",
+   "use": "A real screenshot as a flat panel, cropped to what matters.",
+   "props": "<ScreenCard src width crop?=[x,y,w,h] natural?=[1440,900] at?>",
+   "rules": "Crop in the screenshot's natural coordinates; prefer rebuilding with the UI primitives.",
+   "sound": ""
+  },
+  {
+   "name": "Spotlight",
+   "group": "ui",
+   "use": "Dims everything outside one rectangle and rings it.",
+   "props": "<Spotlight x y w h at? frames? dim?>",
+   "rules": "",
+   "sound": "soft pop"
+  },
+  {
+   "name": "DrawLine",
+   "group": "data",
+   "use": "A line drawing itself between two points (connectors, underlines).",
+   "props": "<DrawLine x1 y1 x2 y2 at frames? color? width?>",
+   "rules": "",
+   "sound": "soft swoosh"
+  },
+  {
+   "name": "DrawPath",
+   "group": "data",
+   "use": "Any SVG path drawing itself (icons, ticks, trend lines), optionally filling after.",
+   "props": "<DrawPath d view size=[w,h] at frames? color? width? fillAt?>",
+   "rules": "",
+   "sound": "a tick when it closes"
+  },
+  {
+   "name": "Bars",
+   "group": "data",
+   "use": "Bars growing in turn with values and labels.",
+   "props": "<Bars values labels? at step? width? height? highlight? suffix? max? showValues?>",
+   "rules": "Only numbers in the brief.",
+   "sound": "tick as each bar lands"
+  },
+  {
+   "name": "Ring",
+   "group": "data",
+   "use": "A ring drawing itself to a share, with a centre label.",
+   "props": "<Ring at value=0..1 size? frames? color? track? label?>",
+   "rules": "",
+   "sound": "riser into a tick"
+  },
+  {
+   "name": "LogoReveal",
+   "group": "brand",
+   "use": "The logo arriving from its own shapes: the mark's paths draw on and fill, then the wordmark wipes in beside it.",
+   "props": "<LogoReveal at? size?=180 on?='light'|'dark' lockup?>",
+   "rules": "Uses the staged brand-mark.svg and the wordmark for the background (brand-wordmark[-light|-dark].svg, else brand-logo-light|dark.svg). Never redraw the logo.",
+   "sound": "impact on `at`, soft swoosh at `at` + 14"
+  },
+  {
+   "name": "EndCard",
+   "group": "brand",
+   "use": "The close: LogoReveal, the line, a rule drawing across and up to three small details.",
+   "props": "<EndCard at? line details?=[...] on?='light'|'dark' size?>",
+   "rules": "The line is the film's promise; details are a URL or availability.",
+   "sound": "impact on `at`, a soft resolve under the line"
+  },
+  {
+   "name": "StyleStage",
+   "group": "styles",
+   "use": "A preset style's ground (texture, light, depth). Without a preset style it is the plain design-system background.",
+   "props": "<StyleStage tone?='problem'|'product' spot?=[x%,y%]>children</StyleStage>",
+   "rules": "tone 'problem' dims and desaturates for acts 1-2; spot moves the keynote light pool.",
+   "sound": ""
+  },
+  {
+   "name": "GlassCard",
+   "group": "styles",
+   "use": "Dark keynote: a translucent glass card with a hairline border and top highlight.",
+   "props": "<GlassCard width? height? padding?=40 at?>children</GlassCard>",
+   "rules": "",
+   "sound": ""
+  },
+  {
+   "name": "LightSweep",
+   "group": "styles",
+   "use": "A diagonal light sweep across a title, number or logo.",
+   "props": "<LightSweep at frames?=26>children</LightSweep>",
+   "rules": "Once per reveal.",
+   "sound": ""
+  },
+  {
+   "name": "Glow",
+   "group": "styles",
+   "use": "A soft brand-colour glow behind an element (dark styles).",
+   "props": "<Glow color? size?=120 strength?>children</Glow>",
+   "rules": "",
+   "sound": ""
+  },
+  {
+   "name": "Reflect",
+   "group": "styles",
+   "use": "Dark keynote: a mirrored fade under a hero element, like a stage floor.",
+   "props": "<Reflect gap?=12 strength?=0.22>children</Reflect>",
+   "rules": "Only on the hero (a product window, the logo).",
+   "sound": ""
+  },
+  {
+   "name": "Particles",
+   "group": "styles",
+   "use": "Seeded drifting dust or sparks.",
+   "props": "<Particles count?=40 seed color? size?=[2,6] speed? area?=[x,y,w,h]>",
+   "rules": "Ambient layer, behind content.",
+   "sound": ""
+  },
+  {
+   "name": "GridLines",
+   "group": "styles",
+   "use": "Blueprint: a technical grid with registration marks (StyleStage adds it).",
+   "props": "<GridLines step? major? marks?>",
+   "rules": "",
+   "sound": ""
+  },
+  {
+   "name": "IsoPlane",
+   "group": "styles",
+   "use": "Isometric: the 60/45 degree plane that holds IsoBlocks.",
+   "props": "<IsoPlane x? y? scale?>IsoBlock...</IsoPlane>",
+   "rules": "",
+   "sound": ""
+  },
+  {
+   "name": "IsoBlock",
+   "group": "styles",
+   "use": "Isometric: a cuboid that rises from the plane (a bar, a server, a stage), with a label on top.",
+   "props": "<IsoBlock x y w d h color? at? frames? label?>",
+   "rules": "Heights only from the brief's numbers when they mean numbers.",
+   "sound": ""
+  },
+  {
+   "name": "Halftone",
+   "group": "styles",
+   "use": "Halftone dossier: a dot screen over an area, dots growing across it.",
+   "props": "<Halftone width? height? color? dot?=14 angle?=45 from? to?>",
+   "rules": "",
+   "sound": ""
+  },
+  {
+   "name": "Stamp",
+   "group": "styles",
+   "use": "Halftone dossier: a rubber stamp word punching in rotated.",
+   "props": "<Stamp text at rotate?=-8 tone?='danger'|'success'|'primary'>",
+   "rules": "One stamp per film, on the finding.",
+   "sound": ""
+  },
+  {
+   "name": "Redact",
+   "group": "styles",
+   "use": "Halftone dossier: a redaction bar that wipes on and lifts away to reveal.",
+   "props": "<Redact at? liftAt?>children</Redact>",
+   "rules": "",
+   "sound": ""
+  },
+  {
+   "name": "Stage3D",
+   "group": "styles",
+   "use": "A perspective container for CSS-3D pieces.",
+   "props": "<Stage3D perspective?=1800 origin?>children</Stage3D>",
+   "rules": "",
+   "sound": ""
+  },
+  {
+   "name": "PopUp",
+   "group": "styles",
+   "use": "Paper pop-up: a card that stands up from flat with a spring and a shortening shadow.",
+   "props": "<PopUp at x y width height fill? fold?>children</PopUp>",
+   "rules": "Inside Stage3D.",
+   "sound": ""
+  },
+  {
+   "name": "Panel3D",
+   "group": "styles",
+   "use": "Explainer 3D / CGI: a slab with thickness, rotated in 3D (animate rx, ry, z from the frame).",
+   "props": "<Panel3D x y width height rx? ry? rz? z? depth? fill? radius?>children</Panel3D>",
+   "rules": "Inside Stage3D.",
+   "sound": ""
+  },
+  {
+   "name": "Device3D",
+   "group": "styles",
+   "use": "Explainer 3D / CGI: a tilted device slab whose face is a screen (put a rebuilt screen inside).",
+   "props": "<Device3D x y width height ry? rx? at?>screen content</Device3D>",
+   "rules": "",
+   "sound": ""
+  },
+  {
+   "name": "Orb",
+   "group": "styles",
+   "use": "CGI motion: a glossy lit sphere floating with a floor shadow.",
+   "props": "<Orb x y size color? float?>",
+   "rules": "Accents, never the subject.",
+   "sound": ""
+  },
+  {
+   "name": "FloorGrid",
+   "group": "styles",
+   "use": "Explainer 3D: a perspective floor grid (StyleStage adds it).",
+   "props": "<FloorGrid horizon? tilt?>",
+   "rules": "",
+   "sound": ""
+  },
+  {
+   "name": "MarkerStroke",
+   "group": "styles",
+   "use": "Whiteboard: a marker line drawing itself through points, with a hand wobble and optional arrow.",
+   "props": "<MarkerStroke points=[[x,y],...] at frames? color? width? arrow? seed>",
+   "rules": "",
+   "sound": ""
+  },
+  {
+   "name": "MarkerText",
+   "group": "styles",
+   "use": "Whiteboard: words written on the board, revealed left to right.",
+   "props": "<MarkerText at frames? role? size? color?>text</MarkerText>",
+   "rules": "",
+   "sound": ""
+  },
+  {
+   "name": "Blob",
+   "group": "styles",
+   "use": "Flat vector: an organic flat shape, gently breathing.",
+   "props": "<Blob x y size color? seed breathe?>",
+   "rules": "Behind illustrations and devices.",
+   "sound": ""
+  },
+  {
+   "name": "ScreenCamera",
+   "group": "styles",
+   "use": "Living screencast: a clipped window that pans and zooms over a rebuilt screen laid out at its own size.",
+   "props": "<ScreenCamera keys=[{f,x,y,s}] x? y? width? height? enterAt?>screen</ScreenCamera>",
+   "rules": "s >= 1 keeps text at its size; put Cursor inside so it moves with the screen.",
+   "sound": ""
+  },
+  {
+   "name": "ProductSurface",
+   "group": "styles",
+   "use": "Rebuilt product screens keep the product's own look in any style: inside it the kit uses the design system as saved (a light product stays light on a dark stage).",
+   "props": "<ProductSurface>rebuilt UI</ProductSurface>",
+   "rules": "Wrap every rebuilt product screen in it when the film's style re-tunes colours (dark presets).",
+   "sound": ""
+  },
+  {
+   "name": "appleSpring",
+   "group": "foundation",
+   "use": "Apple-style springs by response and damping: 0→1 from a frame.",
+   "props": "appleSpring(frame, fps, at, SPRINGS.ui|hero|snap|soft) → number; useAppleSpring(at, feel)",
+   "rules": "SPRINGS.ui for interface pieces, hero for type and product, snap for quick beats.",
+   "sound": ""
+  },
+  {
+   "name": "Drift",
+   "group": "motion",
+   "use": "A floor of movement under a shot (0.5-1%), never the shot's motion.",
+   "props": "<Drift push?=0.01 x? y? frames? from? origin?=[x,y]>{shot}</Drift>",
+   "rules": "Keep push at 0.005-0.01; a shot's own motion comes from PunchIn, arrivals, typing or swaps.",
+   "sound": ""
+  },
+  {
+   "name": "LineReveal",
+   "group": "type",
+   "use": "Big type, one idea: each line rises through its own mask, scaling 1.04→1 on a hero spring, lines staggered.",
+   "props": "<LineReveal lines={['Ask your data.', 'Get the answer.']} at role?='display' size? accent?=['answer'] align? exitAt?>",
+   "rules": "One or two lines; one accent word; hold while the camera moves.",
+   "sound": ""
+  },
+  {
+   "name": "WordSwap",
+   "group": "type",
+   "use": "Words replacing one another in the same spot on the beat.",
+   "props": "<WordSwap words={[{text, at}]} role? size? align?>",
+   "rules": "Each word at least 0.6 s; land them on the voice or the beat.",
+   "sound": "a tick or whoosh per word"
+  },
+  {
+   "name": "HeroMorph",
+   "group": "transition",
+   "use": "Shared-element morph: content laid out at `to` is revealed through a rounded rectangle growing from the `from` box (the element the last shot ended on).",
+   "props": "<HeroMorph from={{x,y,w,h}} to={{x,y,w,h}} at? feel? radiusFrom? radiusTo? fill?>{content}</HeroMorph>",
+   "rules": "Use `fill` = the element's own colour so it reads as the same object; the film shell's `morph` hand-over does this between rows.",
+   "sound": "whoosh"
+  },
+  {
+   "name": "ZoomThrough",
+   "group": "transition",
+   "use": "The camera dives into a point (mode 'in', end of a shot) or arrives out of it (mode 'out', start of the next).",
+   "props": "<ZoomThrough mode?='in'|'out' point?=[x,y] at frames?=12 depth?=6>{shot}</ZoomThrough>",
+   "rules": "Dive into the element just used (a button, a field, the answer); the shell's `zoom-through` hand-over does this between rows.",
+   "sound": "whoosh"
+  },
+  {
+   "name": "ExplodedUI",
+   "group": "3d",
+   "use": "A rebuilt screen separating into depth layers, turning a few degrees, then reassembling flat: shows what is inside a feature without a walkthrough.",
+   "props": "<ExplodedUI layers={[back, panel, popover]} x y width height at hold?=45 gap?=140 rx?=18 ry?=-22>",
+   "rules": "Layers are the screen's own parts (rebuilt from the screenshot), never invented UI.",
+   "sound": "a soft whoosh out and back"
+  },
+  {
+   "name": "DeviceTurn",
+   "group": "3d",
+   "use": "The product arrives tilted in perspective and settles flat as the camera lands.",
+   "props": "<DeviceTurn at? from?={{rx, ry, rz, z, scale}} origin?>{window}</DeviceTurn>",
+   "rules": "Use for the hero product moment (the promise or the first proof).",
+   "sound": "whoosh"
+  },
+  {
+   "name": "StageRings",
+   "group": "style",
+   "use": "Flat keynote depth (brands without gradients): large hairline rings in the brand colour, hard-edged, drifting and turning slowly.",
+   "props": "<StageRings at?=[x%,y%] size? opacity? travel?=[dx,dy]>",
+   "rules": "StyleStage adds it to a flat dark keynote; pass camera travel × depth for parallax.",
+   "sound": ""
+  },
+  {
+   "name": "FlatFloor",
+   "group": "style",
+   "use": "A flat perspective floor of crisp hairlines receding to a horizon (no gradient, no blur).",
+   "props": "<FlatFloor horizon?=760 color? drift?>",
+   "rules": "StyleStage adds it to a flat dark keynote.",
+   "sound": ""
+  },
+  {
+   "name": "ColourField",
+   "group": "transition",
+   "use": "A solid brand-colour field that grows from a box (or the centre) to the whole frame: the reveal's colour field, a colour wipe.",
+   "props": "<ColourField at frames?=14 color? from?={{x,y,w,h}} radius?>{content on the field}</ColourField>",
+   "rules": "Flat, in the brand's own primary; one per film at most, at the reveal. Follow the brand's logo rules: when they forbid the logo on the primary colour, the logo goes on the dark ground or white, never on the field.",
+   "sound": "hit"
+  },
+  {
+   "name": "Enter / Exit",
+   "group": "transition",
+   "use": "The film shell's hand-over wrappers (kit transitions): a scene never renders them itself.",
+   "props": "row.into → {kind: push|push-up|whip|zoom-through|mask-wipe|morph|colour-wipe|dip|cut, frames}; export const handover = {x, y, w, h, fill?}",
+   "rules": "Name the hand-over in the transcript's `into`; export `handover` from the outgoing scene for zoom-through, mask-wipe and morph.",
+   "sound": ""
+  },
+  {
+   "name": "BRoll",
+   "group": "media",
+   "use": "Stock footage of real people at work: the row's b-roll (row.footage: staged name and the seconds it plays). Atmosphere for the buyer's world, never the product.",
+   "props": "<BRoll src=\"broll-<id>.mp4\" from={seconds} frame?={{x,y,w,h}} focus?={[x%, y%]} radius? dim?=0-0.85 push?=0.06 frames? origin?>",
+   "rules": "Full-bleed or in a rounded panel; play from the row's `from`; `dim` (a flat ground-colour overlay) under any type; muted always; never a duotone or gradient grade. In a panel, set `focus` on the person (look at the clip's preview) so the crop never loses them.",
+   "sound": ""
+  },
+  {
+   "name": "PunchIn",
+   "group": "motion",
+   "use": "The launch camera: a move eased in and out (12-18 frames) to a tighter framing or a new region, then held.",
+   "props": "<PunchIn at={[frames]} scale?=1.12 frames?=14 origins?={[[x, y], ...]}>{shot}</PunchIn>",
+   "rules": "Never while a table or chat is read; aim at what matters. `minHold` (seconds) spaces moves when you want it.",
+   "sound": "a soft whoosh or tick on big punches"
+  },
+  {
+   "name": "Reframe",
+   "group": "motion",
+   "use": "A progressive reframe of a shot (eased moves at the frames you give); captions stay put.",
+   "props": "<Reframe frames={[frames]}>{shot}</Reframe>",
+   "rules": "Do not combine with your own full-frame zoom on the same frames.",
+   "sound": ""
+  },
+  {
+   "name": "SafeScene",
+   "group": "fallback",
+   "use": "What the film shell shows when a scene crashes: the style's ground, one big line, the captions.",
+   "props": "rendered by the film shell; a scene never uses it",
+   "rules": "",
+   "sound": ""
+  },
+  {
+   "name": "fx",
+   "group": "motion library",
+   "use": "The motion effects library (71 effects): import {fx, FxNode, useFxTime, useFxEnv} from '@studio/kit'; render <FxNode node={fx.<effect>({...options, t: useFxTime(), env: useFxEnv()})} />. Every effect is a pure function of time that follows the design system (hard-edged variants on flat brands, text never under 32 px). Transitions take {from, to, p, env} (two node trees, progress 0..1).",
+   "props": "Transitions: cut-on-beat, glitch-slices, static-flash, whip-pan, zoom-blur, zoom-through, shape-reveal, binocular, iris, color-bloom, curve-sweep, push-slide, corner-expand, split-blocks, grid-collage, match-cut, light-flash, radial-tunnel, ui-to-frame, continuous-camera, shared-axis-z, fade-through. Type: type-caret, retype, word-swap, scroll-list, question-wall, gather-words, blur-focus, letter-scatter, type-burst, text-table, echo-stack, outline-to-fill, random-reveal, accent-word, highlight-band, chapter, tracked-labels, ribbon-3d, line-reveal. Product UI: chat-stream, thinking-steps, cards-build, list-collapse, button-press, gauge-count, chart-draw, macro-zoom, zoom-pull-back, panel-tilt, camera-follow, custom-pointer, connector-lines, avatar-network, floating-icons, video-call-tile, ui-room, device-frame. Shapes, backgrounds and logos: line-icon-morph, type-to-ui, button-to-orb, gradient-blobs, dot-field, hud-rings, corner-brackets, pattern-to-logo, logo-from-dot, logo-circle, rising-bars, product-objects.",
+   "rules": "Capabilities, never a checklist: pick what serves the shot. Each effect's call and options are in backend/app/static/film/fx/catalog.md."
+  }
+ ],
+ "styles": [
+  {
+   "id": "dark-keynote",
+   "name": "Dark keynote",
+   "use": "The default for launches: a stage keynote. The brand's own near-black (its dark ground, else a near-black of its primary hue, never its text colour), huge confident type, the product turning into place as the hero.",
+   "pieces": [
+    "StyleStage",
+    "StageRings",
+    "FlatFloor",
+    "DeviceTurn",
+    "LineReveal",
+    "HeroMorph",
+    "ZoomThrough",
+    "GlassCard",
+    "LightSweep",
+    "Glow",
+    "Reflect",
+    "Window",
+    "Counter",
+    "LogoReveal"
+   ],
+   "recipe": "One idea per shot, centred; headlines 108-140 px revealed line by line with one accent word; the product window turning into place (DeviceTurn); proof as one huge Counter or the screen separating into layers (ExplodedUI); a colour field or LightSweep on the reveal; shots hand over through the element they end on; cuts on the downbeat; acts 1-2 tone 'problem'. On a flat brand the light pool becomes StageRings and FlatFloor."
+  },
+  {
+   "id": "blueprint",
+   "name": "Blueprint",
+   "use": "How it works, architecture, integrations: a technical drawing on blueprint blue.",
+   "pieces": [
+    "StyleStage",
+    "DrawLine",
+    "DrawPath",
+    "Text",
+    "Kicker"
+   ],
+   "recipe": "Boxes as 3 px outlines with numbered labels, connectors drawing themselves on the narration, dimension lines and dashed scopes; no filled cards; white and accent lines only."
+  },
+  {
+   "id": "whiteboard",
+   "name": "Whiteboard",
+   "use": "A problem explained by hand: the cost of the old way, a simple flow.",
+   "pieces": [
+    "StyleStage",
+    "MarkerText",
+    "MarkerStroke"
+   ],
+   "recipe": "Everything is drawn as it is said: boxes and arrows with MarkerStroke, words with MarkerText; one red stroke for the problem; screens only as clean rebuilt UI pinned to the board."
+  },
+  {
+   "id": "isometric",
+   "name": "Isometric infographic",
+   "use": "Numbers, scale and systems: bars, stacks and flows in isometric 3D.",
+   "pieces": [
+    "StyleStage",
+    "IsoPlane",
+    "IsoBlock",
+    "Text",
+    "Counter"
+   ],
+   "recipe": "Title left, the isometric scene right; blocks rise on their words; one highlighted block in the alert or brand colour; labels on top faces; numbers only from the brief."
+  },
+  {
+   "id": "halftone-dossier",
+   "name": "Halftone dossier",
+   "use": "Investigation, compliance, security, audit trails: a case file being solved.",
+   "pieces": [
+    "StyleStage",
+    "Halftone",
+    "Redact",
+    "Stamp",
+    "Card"
+   ],
+   "recipe": "A paper file slightly rotated, a halftone image area, redaction bars that lift on the answer, one stamp on the finding; typewriter-like labels in the body font, uppercase small caps for file labels."
+  },
+  {
+   "id": "paper-popup",
+   "name": "Paper pop-up",
+   "use": "Steps and onboarding: a paper book whose cards stand up.",
+   "pieces": [
+    "StyleStage",
+    "Stage3D",
+    "PopUp"
+   ],
+   "recipe": "Steps as PopUp cards rising one after another, numbered; soft paper shadows; a gentle camera tilt; no glossy effects."
+  },
+  {
+   "id": "living-screencast",
+   "name": "Living screencast",
+   "use": "Product walkthroughs: the real screens, alive.",
+   "pieces": [
+    "StyleStage",
+    "ScreenCamera",
+    "Window",
+    "Cursor",
+    "Spotlight",
+    "Field",
+    "Button"
+   ],
+   "recipe": "The rebuilt screen inside ScreenCamera; the camera eases to the part being used; the cursor does every action; results appear in place; captions only, no extra slides."
+  },
+  {
+   "id": "flat-vector",
+   "name": "Flat vector",
+   "use": "Friendly, simple explainers: flat shapes and illustrated devices.",
+   "pieces": [
+    "StyleStage",
+    "Blob",
+    "Card",
+    "Words",
+    "PhotoCard"
+   ],
+   "recipe": "Flat colour fields and blobs, no gradients or shadows on illustrations, thick outlines on devices, big kinetic words."
+  },
+  {
+   "id": "cgi-motion",
+   "name": "CGI motion",
+   "use": "Premium reveals and launches: glossy 3D objects and light.",
+   "pieces": [
+    "StyleStage",
+    "Orb",
+    "Device3D",
+    "Panel3D",
+    "Particles",
+    "Glow",
+    "LightSweep"
+   ],
+   "recipe": "A dark lit space with soft coloured light; the product on a tilted Device3D that rotates slowly; orbs as accents; slow orbiting camera moves; one light sweep on the reveal."
+  },
+  {
+   "id": "explainer-3d",
+   "name": "Explainer 3D",
+   "use": "Processes and data flows in light 3D: floating panels over a floor.",
+   "pieces": [
+    "StyleStage",
+    "Stage3D",
+    "Panel3D",
+    "Device3D",
+    "DrawLine"
+   ],
+   "recipe": "Panels floating over the floor grid in a row, the step being explained lifts and turns to face the viewer, connectors draw between them; gentle float on idle panels."
+  }
+ ],
+ "motion": [
+  {
+   "id": "apple-keynote",
+   "for": "launch films, keynote product reveals, premium B2B",
+   "enter": "springs: SPRINGS.ui (0.45 s, damping 0.9) for UI, SPRINGS.hero (0.8 s, damping 0.95) for type and product; no visible bounce",
+   "exit": "6-10 frames, accelerate away (rush), or become the next shot (HeroMorph, ZoomThrough)",
+   "stagger": "3-4 frames (lines of a headline 4)",
+   "camera": "punch-ins on beats (PunchIn: 6-10 frames), close-ups of the part that matters (SafeFrame 1.6-2.5x), a dive into an element at hand-overs; Drift only as a 0.5-1% floor",
+   "type": "one idea per shot; huge headlines rise line by line through masks, scaling 1.04 to 1 (LineReveal); words replace one another in place on the beat (WordSwap)",
+   "rhythm": "fast cuts on the beat in the hook and stakes, longer hero moments with continuous camera in the promise and proof, a hard cut to the logo on a downbeat",
+   "signature": "the product turning into place (DeviceTurn), a screen separating into layers (ExplodedUI), shared-element morphs between shots (HeroMorph)"
+  },
+  {
+   "id": "premium",
+   "for": "keynote, CGI, high-end",
+   "enter": "18-24 frames, ease out (settle), no overshoot",
+   "exit": "10-14 frames, accelerate away",
+   "stagger": "4-6 frames",
+   "camera": "punch-ins on beats, held framings between"
+  },
+  {
+   "id": "corporate",
+   "for": "trust, compliance, B2B",
+   "enter": "14-18 frames, ease out, no overshoot",
+   "exit": "10 frames",
+   "stagger": "3-4 frames",
+   "camera": "small punch-ins on beats, steady between"
+  },
+  {
+   "id": "energetic",
+   "for": "launch hype, speed",
+   "enter": "8-12 frames, spring with small overshoot",
+   "exit": "6-8 frames",
+   "stagger": "2-3 frames",
+   "camera": "quick push-ins on the beat, jolts on hits"
+  },
+  {
+   "id": "playful",
+   "for": "friendly, onboarding, flat vector",
+   "enter": "12-16 frames, spring with visible overshoot",
+   "exit": "8-10 frames",
+   "stagger": "3-5 frames",
+   "camera": "gentle bounces and tilts"
+  }
+ ],
+ "styles_about": "Looks the kit can already do well, for inspiration and reuse; never the only options."
+}

@@ -1,0 +1,94 @@
+{
+ "use_cases": [
+  {
+   "id": "late-at-desk",
+   "look_for": "one person working late alone at an office desk, screen light on the face or hands",
+   "search": [
+    "office late night",
+    "working late desk",
+    "tired employee laptop"
+   ],
+   "clips": 4
+  },
+  {
+   "id": "hands-at-work",
+   "look_for": "close-up of hands typing, scrolling or writing at a laptop, no face",
+   "search": [
+    "hands typing laptop",
+    "hands keyboard close",
+    "scrolling trackpad"
+   ],
+   "clips": 4
+  },
+  {
+   "id": "team-review",
+   "look_for": "a small team in a meeting room reviewing numbers together around a laptop or screen",
+   "search": [
+    "team meeting laptop",
+    "business meeting review",
+    "colleagues discussing"
+   ],
+   "clips": 4
+  },
+  {
+   "id": "manager-reading",
+   "look_for": "a manager reading a report or dashboard with concentration",
+   "search": [
+    "manager reading report",
+    "businesswoman reading",
+    "analyst screen"
+   ],
+   "clips": 4
+  },
+  {
+   "id": "busy-office-floor",
+   "look_for": "a busy open-plan office: rows of people working at desks and screens",
+   "search": [
+    "open plan office",
+    "busy office team",
+    "employees working desks"
+   ],
+   "clips": 4
+  },
+  {
+   "id": "support-call",
+   "look_for": "one person on a headset or video call at a desk, helping a customer",
+   "search": [
+    "customer support call",
+    "headset video call desk",
+    "helpdesk employee"
+   ],
+   "clips": 4
+  },
+  {
+   "id": "customer-on-phone",
+   "look_for": "a customer talking on a mobile phone in everyday life",
+   "search": [
+    "person talking phone",
+    "phone call street",
+    "woman phone call home"
+   ],
+   "clips": 4
+  },
+  {
+   "id": "office-morning",
+   "look_for": "an office in the morning: people arriving, coffee, a workday starting",
+   "search": [
+    "office morning",
+    "employees arriving office",
+    "coworking morning"
+   ],
+   "clips": 4
+  },
+  {
+   "id": "relief-at-desk",
+   "look_for": "a person at a desk relaxing with relief or a small win, problem solved",
+   "search": [
+    "relieved employee",
+    "success at desk",
+    "happy office worker laptop"
+   ],
+   "clips": 4
+  }
+ ]
+}
